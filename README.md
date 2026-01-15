@@ -39,6 +39,14 @@ S3_SECRET_KEY=alfa-minio
 S3_BUCKET=alfa-evidence
 S3_REGION=us-east-1
 ```
+- Tests (override opcional):
+```
+S3_ENDPOINT_TEST=http://localhost:9000
+S3_ACCESS_KEY_TEST=alfa
+S3_SECRET_KEY_TEST=alfa-minio
+S3_BUCKET_TEST=alfa-evidence
+S3_REGION_TEST=us-east-1
+```
 - Supabase (ejemplo):
 ```
 DATABASE_URL=postgresql://postgres:<password>@db.<project-ref>.supabase.co:5432/postgres?sslmode=require
