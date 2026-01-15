@@ -60,8 +60,11 @@ Build the ALFA MVP with backend-first focus (API and data model) and a lean fron
 - Inbox
 - Detail + actions
 
-9) **QA and hardening**
-- Unit and e2e tests
+9) **QA and hardening (TDD)**
+- Write failing tests first
+- Implement functionality
+- Run tests; fix until they pass
+- Only mark tasks done after tests pass
 - DTO validation coverage
 - Security/PII review
 

@@ -22,6 +22,8 @@
 - Formatting and linting tools will be defined during scaffolding; follow project configs when added.
 
 ## Testing Guidelines
+- TDD is required: write a failing test first, implement, run tests, fix, and rerun until passing.
+- Mark a task complete only after the test passes.
 - Target unit + integration tests for API modules; E2E tests for the full wizard flow.
 - Use descriptive test names (e.g., `creates report with consent`).
 - Run tests with `npm test` in the relevant app once test frameworks are added.
