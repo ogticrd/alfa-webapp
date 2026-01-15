@@ -35,10 +35,10 @@
 - [x] GET /api/v1/reports/{id} (public detail)
 
 ## Backoffice API (v1)
-- [ ] GET /api/v1/admin/reports
-- [ ] GET /api/v1/admin/reports/{id}
-- [ ] PATCH /api/v1/admin/reports/{id}/approval
-- [ ] PATCH /api/v1/admin/reports/{id}/operational-state
+- [x] GET /api/v1/admin/reports
+- [x] GET /api/v1/admin/reports/{id}
+- [x] PATCH /api/v1/admin/reports/{id}/approval
+- [x] PATCH /api/v1/admin/reports/{id}/operational-state
 - [ ] GET /api/v1/admin/audit (Phase 1B)
 
 ## Notifications

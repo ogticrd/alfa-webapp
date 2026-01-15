@@ -1,5 +1,6 @@
 import { Injectable, InternalServerErrorException } from '@nestjs/common';
-import { PutObjectCommand, S3Client } from '@aws-sdk/client-s3';
+import { GetObjectCommand, PutObjectCommand, S3Client } from '@aws-sdk/client-s3';
+import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
 
 @Injectable()
 export class StorageService {
@@ -43,6 +44,25 @@ export class StorageService {
       );
     } catch (error) {
       throw new InternalServerErrorException('Failed to store evidence');
+    }
+  }
+
+  async getSignedUrl(key: string) {
+    if (!this.client || !this.bucket) {
+      throw new InternalServerErrorException('S3 storage is not configured');
+    }
+
+    try {
+      return await getSignedUrl(
+        this.client,
+        new GetObjectCommand({
+          Bucket: this.bucket,
+          Key: key,
+        }),
+        { expiresIn: 60 * 10 },
+      );
+    } catch (error) {
+      throw new InternalServerErrorException('Failed to create evidence URL');
     }
   }
 }

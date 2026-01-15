@@ -23,6 +23,11 @@ describe('Reports (e2e)', () => {
     await prisma.$connect();
   });
 
+  beforeEach(async () => {
+    await prisma.evidence.deleteMany();
+    await prisma.report.deleteMany();
+  });
+
   afterAll(async () => {
     await prisma.$disconnect();
     await app.close();
@@ -156,5 +161,98 @@ describe('Reports (e2e)', () => {
     expect(detailResponse.body.contact_email).toBeUndefined();
     expect(detailResponse.body.contact_whatsapp).toBeUndefined();
     expect(detailResponse.body.contact_consent).toBeUndefined();
+  });
+
+  it('filters admin list by approval state', async () => {
+    const pending = await request(app.getHttpServer())
+      .post('/api/v1/reports')
+      .send({
+        type: 'abuse',
+        description: 'Report details for testing',
+        location_text: 'Street 789',
+        location_lat: -12.05,
+        location_lng: -77.03,
+        contact_consent: false,
+      })
+      .expect(201);
+
+    const approved = await request(app.getHttpServer())
+      .post('/api/v1/reports')
+      .send({
+        type: 'abuse',
+        description: 'Report details for testing',
+        location_text: 'Street 101',
+        location_lat: -12.05,
+        location_lng: -77.03,
+        contact_consent: false,
+      })
+      .expect(201);
+
+    await request(app.getHttpServer())
+      .patch(`/api/v1/admin/reports/${approved.body.id}/approval`)
+      .send({ approval_state: 'approved' })
+      .expect(200);
+
+    const listResponse = await request(app.getHttpServer())
+      .get('/api/v1/admin/reports?approval_state=approved')
+      .expect(200);
+
+    const ids = listResponse.body.map((item: { id: string }) => item.id);
+    expect(ids).toContain(approved.body.id);
+    expect(ids).not.toContain(pending.body.id);
+  });
+
+  it('returns admin detail with PII and evidence urls', async () => {
+    const reportResponse = await request(app.getHttpServer())
+      .post('/api/v1/reports')
+      .send({
+        type: 'abuse',
+        description: 'Report details for testing',
+        location_text: 'Street 102',
+        location_lat: -12.05,
+        location_lng: -77.03,
+        contact_email: 'admin@alfa.test',
+        contact_consent: true,
+      })
+      .expect(201);
+
+    const reportId = reportResponse.body.id;
+    const evidencePath = path.join(__dirname, 'fixtures', 'evidence.jpg');
+
+    await request(app.getHttpServer())
+      .post(`/api/v1/reports/${reportId}/evidence`)
+      .attach('files', evidencePath)
+      .expect(201);
+
+    const detailResponse = await request(app.getHttpServer())
+      .get(`/api/v1/admin/reports/${reportId}`)
+      .expect(200);
+
+    expect(detailResponse.body.contact_email).toBe('admin@alfa.test');
+    expect(detailResponse.body.evidence.length).toBe(1);
+    expect(detailResponse.body.evidence[0].url).toContain('http');
+  });
+
+  it('updates operational state via admin', async () => {
+    const reportResponse = await request(app.getHttpServer())
+      .post('/api/v1/reports')
+      .send({
+        type: 'abuse',
+        description: 'Report details for testing',
+        location_text: 'Street 103',
+        location_lat: -12.05,
+        location_lng: -77.03,
+        contact_consent: false,
+      })
+      .expect(201);
+
+    const reportId = reportResponse.body.id;
+
+    const patchResponse = await request(app.getHttpServer())
+      .patch(`/api/v1/admin/reports/${reportId}/operational-state`)
+      .send({ operational_state: 'resolved' })
+      .expect(200);
+
+    expect(patchResponse.body.operational_state).toBe('resolved');
   });
 });

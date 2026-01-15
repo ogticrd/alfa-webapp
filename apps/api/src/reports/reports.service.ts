@@ -6,6 +6,10 @@ import type { ReportsRepository } from './reports.repository';
 import { PrismaService } from '../prisma/prisma.service';
 import { StorageService } from '../storage/storage.service';
 import { PublicReportsQueryDto } from './dto/public-reports-query.dto';
+import { AdminReportsQueryDto } from './dto/admin-reports-query.dto';
+import { UpdateApprovalDto } from './dto/update-approval.dto';
+import { UpdateOperationalStateDto } from './dto/update-operational-state.dto';
+import { Prisma } from '@prisma/client';
 
 const EVIDENCE_MIME_MAP = {
   'image/jpeg': { type: 'photo', ext: '.jpg' },
@@ -32,13 +36,7 @@ export class ReportsService {
   }
 
   async listPublic(query: PublicReportsQueryDto) {
-    const where: {
-      approvalState: 'approved';
-      publicState?: string | { not: 'hidden' };
-      type?: string;
-      createdAt?: { gte?: Date; lte?: Date };
-      locationText?: { contains: string; mode: 'insensitive' };
-    } = {
+    const where: Prisma.ReportWhereInput = {
       approvalState: 'approved',
       publicState: { not: 'hidden' },
     };
@@ -166,5 +164,115 @@ export class ReportsService {
         mime_type: item.mimeType,
       })),
     };
+  }
+
+  async listAdmin(query: AdminReportsQueryDto) {
+    const where: Prisma.ReportWhereInput = {};
+
+    if (query.approval_state) {
+      where.approvalState = query.approval_state;
+    }
+
+    if (query.operational_state) {
+      where.operationalState = query.operational_state;
+    }
+
+    if (query.type) {
+      where.type = query.type;
+    }
+
+    const reports = await this.prisma.report.findMany({
+      where,
+      orderBy: { createdAt: 'desc' },
+      select: {
+        id: true,
+        type: true,
+        description: true,
+        locationText: true,
+        contactEmail: true,
+        contactWhatsapp: true,
+        contactConsent: true,
+        techState: true,
+        approvalState: true,
+        operationalState: true,
+        publicState: true,
+        createdAt: true,
+      },
+    });
+
+    return reports.map((report) => ({
+      id: report.id,
+      type: report.type,
+      description: report.description,
+      location_text: report.locationText,
+      contact_email: report.contactEmail,
+      contact_whatsapp: report.contactWhatsapp,
+      contact_consent: report.contactConsent,
+      tech_state: report.techState,
+      approval_state: report.approvalState,
+      operational_state: report.operationalState,
+      public_state: report.publicState,
+      created_at: report.createdAt.toISOString(),
+    }));
+  }
+
+  async getAdmin(reportId: string) {
+    const report = await this.prisma.report.findUnique({
+      where: { id: reportId },
+      include: { evidence: true },
+    });
+
+    if (!report) {
+      throw new NotFoundException('Report not found');
+    }
+
+    const evidence = await Promise.all(
+      report.evidence.map(async (item) => ({
+        id: item.id,
+        type: item.type,
+        mime_type: item.mimeType,
+        url: await this.storageService.getSignedUrl(item.storageKey),
+        created_at: item.createdAt.toISOString(),
+      })),
+    );
+
+    return {
+      id: report.id,
+      type: report.type,
+      description: report.description,
+      location_text: report.locationText,
+      location_lat: report.locationLat,
+      location_lng: report.locationLng,
+      contact_email: report.contactEmail,
+      contact_whatsapp: report.contactWhatsapp,
+      contact_consent: report.contactConsent,
+      tech_state: report.techState,
+      approval_state: report.approvalState,
+      operational_state: report.operationalState,
+      public_state: report.publicState,
+      internal_subreason: report.internalSubreason,
+      created_at: report.createdAt.toISOString(),
+      evidence,
+    };
+  }
+
+  async updateApprovalState(reportId: string, dto: UpdateApprovalDto) {
+    const updated = await this.prisma.report.update({
+      where: { id: reportId },
+      data: { approvalState: dto.approval_state },
+      select: { id: true, approvalState: true },
+    });
+
+    return { id: updated.id, approval_state: updated.approvalState };
+  }
+
+  async updateOperationalState(reportId: string, dto: UpdateOperationalStateDto) {
+    const updated = await this.prisma.report.update({
+      where: { id: reportId },
+      data: { operationalState: dto.operational_state },
+      select: { id: true, operationalState: true },
+    });
+
+    return { id: updated.id, operational_state: updated.operationalState };
   }
 }
