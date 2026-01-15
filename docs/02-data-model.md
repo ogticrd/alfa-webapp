@@ -21,7 +21,8 @@
 - id (UUID)
 - report_id (FK)
 - type (enum: photo, video)
-- storage_path (string, private)
+- storage_provider (enum: s3)
+- storage_key (string, private)
 - original_filename (string)
 - mime_type (string)
 - size_bytes (int)
@@ -53,7 +54,7 @@
 
 ## Public vs private fields
 - **Public**: type, sanitized description, location_text, public_state, dates.
-- **Private**: email, whatsapp, storage_path, notification errors.
+- **Private**: email, whatsapp, storage_key, notification errors.
 
 ## Recommended indexes
 - Report: (approval_state, operational_state), (type), (created_at)

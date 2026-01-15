@@ -3,6 +3,18 @@
 ## Overall
 - Methodology: TDD required; a task is complete only after tests pass.
 
+## Phase 1A (current focus)
+- Core report flow (public create + evidence upload + public list/detail)
+- Minimal backoffice (inbox, detail, approve/reject, operational state)
+- Evidence storage (local dev, S3-compatible prod)
+- Public frontend (landing, wizard, confirmation, public list)
+- Tests for API and wizard flow
+
+## Phase 1B (deferred within Phase 1)
+- Notifications (email/WhatsApp) + notification model
+- Audit log model + audit endpoints
+- Observability (structured logs, basic metrics)
+
 ## Foundation
 - [x] Repository initialized
 - [x] Docs created (plan, architecture, API, data model)
@@ -13,8 +25,8 @@
 - [x] Prisma setup and migrations (Report)
 - [x] Repository pattern for Report
 - [ ] Evidence model + migration
-- [ ] Notification model + migration
-- [ ] AuditLog model + migration
+- [ ] Notification model + migration (Phase 1B)
+- [ ] AuditLog model + migration (Phase 1B)
 
 ## Public API (v1)
 - [x] POST /api/v1/reports (create report)
@@ -27,20 +39,20 @@
 - [ ] GET /api/v1/admin/reports/{id}
 - [ ] PATCH /api/v1/admin/reports/{id}/approval
 - [ ] PATCH /api/v1/admin/reports/{id}/operational-state
-- [ ] GET /api/v1/admin/audit
+- [ ] GET /api/v1/admin/audit (Phase 1B)
 
 ## Notifications
-- [ ] Email provider abstraction
-- [ ] WhatsApp provider abstraction
-- [ ] Notification dispatch on state changes
+- [ ] Email provider abstraction (Phase 1B)
+- [ ] WhatsApp provider abstraction (Phase 1B)
+- [ ] Notification dispatch on state changes (Phase 1B)
 
 ## Storage
 - [ ] Local storage adapter for evidence
 - [ ] S3-compatible adapter for production
 
 ## Observability
-- [ ] Structured logging
-- [ ] Basic metrics
+- [ ] Structured logging (Phase 1B)
+- [ ] Basic metrics (Phase 1B)
 
 ## Frontend (public)
 - [ ] Landing + CTA

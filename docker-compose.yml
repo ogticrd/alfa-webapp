@@ -16,8 +16,14 @@ services:
       dockerfile: apps/api/Dockerfile
     environment:
       DATABASE_URL: postgres://alfa:alfa@db:5432/alfa
+      S3_ENDPOINT: http://minio:9000
+      S3_ACCESS_KEY: alfa
+      S3_SECRET_KEY: alfa-minio
+      S3_BUCKET: alfa-evidence
+      S3_REGION: us-east-1
     depends_on:
       - db
+      - minio
     ports:
       - "3001:3000"
     volumes:
@@ -35,5 +41,30 @@ services:
     volumes:
       - .:/app
 
+  minio:
+    image: minio/minio:latest
+    environment:
+      MINIO_ROOT_USER: alfa
+      MINIO_ROOT_PASSWORD: alfa-minio
+    command: ["server", "/data", "--console-address", ":9001"]
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - minio_data:/data
+
+  minio_init:
+    image: minio/mc:latest
+    depends_on:
+      - minio
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        mc alias set local http://minio:9000 alfa alfa-minio
+        mc mb -p local/alfa-evidence
+        mc anonymous set none local/alfa-evidence
+
 volumes:
   db_data:
+  minio_data:

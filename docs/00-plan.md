@@ -3,12 +3,36 @@
 ## Goal
 Build the ALFA MVP with backend-first focus (API and data model) and a lean frontend aligned to the PRD.
 
+## Phase segmentation (proposed)
+Phase 1 is split to deliver core flow first, then add operational hardening.
+
+### Phase 1A (current focus)
+- Core report flow (public create + evidence upload + public list/detail)
+- Minimal backoffice (inbox, detail, approve/reject, operational state)
+- Evidence storage (local dev, S3-compatible prod)
+- Public frontend (landing, wizard, confirmation, public list)
+- Tests for API and wizard flow
+
+### Phase 1B (deferred within Phase 1)
+- Notifications (email/WhatsApp) + notification model
+- Audit log model + audit endpoints
+- Observability (structured logs, basic metrics)
+
 ## Assumptions
 - Monorepo with two apps: `apps/api` (NestJS) and `apps/web` (Next.js).
 - ORM: Prisma (developer experience, clear migrations, strong typing).
-- Evidence storage: local filesystem in dev, S3-compatible in prod via adapter.
+- Evidence storage: S3-compatible adapter in all environments; local uses MinIO via Docker Compose.
 - Backoffice without authentication for MVP (assumed controlled network).
 - Captcha is optional; documented as a recommended mitigation.
+
+## Local dev storage (MinIO)
+`docker compose up` starts MinIO with a precreated bucket `alfa-evidence` so a fresh local environment works immediately.
+Defaults:
+- Endpoint: `http://localhost:9000`
+- Console: `http://localhost:9001`
+- Access key: `alfa`
+- Secret key: `alfa-minio`
+- Bucket: `alfa-evidence`
 
 ## Risks and mitigations
 - **Spam/abuse**: rate limiting, strict validation, sanitization, optional captcha.
@@ -38,7 +62,7 @@ Build the ALFA MVP with backend-first focus (API and data model) and a lean fron
 - Inbox and detail
 - Approve/reject
 - Operational state changes
-- Audit logging
+- Audit logging (Phase 1B)
 
 5) **Notifications**
 - Email/WhatsApp abstractions
@@ -69,19 +93,25 @@ Build the ALFA MVP with backend-first focus (API and data model) and a lean fron
 - Security/PII review
 
 ## Recommended implementation order
+Phase 1A:
 1. Documentation (this phase)
-2. Data model + migrations
-3. Public API
-4. Backoffice API
-5. Notifications
-6. Observability
-7. Public frontend
-8. Backoffice frontend
-9. Testing and hardening
+2. Data model + migrations (Report + Evidence)
+3. Public API (create, evidence upload, list, detail)
+4. Backoffice API (inbox, detail, approval, operational state)
+5. Storage adapters (local + S3-compatible)
+6. Public frontend (landing, wizard, confirmation, public list)
+7. Backoffice frontend (inbox, detail + actions)
+8. Testing and hardening (TDD)
+
+Phase 1B:
+1. Data model + migrations (Notification, AuditLog)
+2. Notifications (providers + dispatch)
+3. Audit endpoints
+4. Observability (structured logs, basic metrics)
 
 ## Dependencies
 - PostgreSQL
-- Local/S3 storage
+- S3-compatible storage (MinIO in local dev)
 - Email provider (SMTP or API)
 - WhatsApp provider (placeholder)
 
@@ -99,6 +129,8 @@ Build the ALFA MVP with backend-first focus (API and data model) and a lean fron
 ## Acceptance criteria (global)
 - Public API never returns PII.
 - Evidence is never publicly exposed.
-- State transitions are audited.
 - Wizard works end-to-end.
 - Public list filters by type/state/date.
+
+## Acceptance criteria (Phase 1B)
+- State transitions are audited.
