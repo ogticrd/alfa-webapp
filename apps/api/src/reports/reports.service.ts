@@ -5,6 +5,7 @@ import { REPORTS_REPOSITORY } from './reports.repository';
 import type { ReportsRepository } from './reports.repository';
 import { PrismaService } from '../prisma/prisma.service';
 import { StorageService } from '../storage/storage.service';
+import { PublicReportsQueryDto } from './dto/public-reports-query.dto';
 
 const EVIDENCE_MIME_MAP = {
   'image/jpeg': { type: 'photo', ext: '.jpg' },
@@ -28,6 +29,94 @@ export class ReportsService {
     }
 
     return this.reportsRepository.create(dto);
+  }
+
+  async listPublic(query: PublicReportsQueryDto) {
+    const where: {
+      approvalState: 'approved';
+      publicState?: string | { not: 'hidden' };
+      type?: string;
+      createdAt?: { gte?: Date; lte?: Date };
+      locationText?: { contains: string; mode: 'insensitive' };
+    } = {
+      approvalState: 'approved',
+      publicState: { not: 'hidden' },
+    };
+
+    if (query.type) {
+      where.type = query.type;
+    }
+
+    if (query.public_state && query.public_state !== 'hidden') {
+      where.publicState = query.public_state;
+    }
+
+    if (query.area) {
+      where.locationText = { contains: query.area, mode: 'insensitive' };
+    }
+
+    if (query.date_from || query.date_to) {
+      where.createdAt = {};
+      if (query.date_from) {
+        where.createdAt.gte = new Date(query.date_from);
+      }
+      if (query.date_to) {
+        where.createdAt.lte = new Date(query.date_to);
+      }
+    }
+
+    const reports = await this.prisma.report.findMany({
+      where,
+      orderBy: { createdAt: 'desc' },
+      select: {
+        id: true,
+        type: true,
+        description: true,
+        locationText: true,
+        publicState: true,
+        createdAt: true,
+      },
+    });
+
+    return reports.map((report) => ({
+      id: report.id,
+      type: report.type,
+      description: report.description,
+      location_text: report.locationText,
+      public_state: report.publicState,
+      created_at: report.createdAt.toISOString(),
+    }));
+  }
+
+  async getPublic(reportId: string) {
+    const report = await this.prisma.report.findFirst({
+      where: {
+        id: reportId,
+        approvalState: 'approved',
+        publicState: { not: 'hidden' },
+      },
+      select: {
+        id: true,
+        type: true,
+        description: true,
+        locationText: true,
+        publicState: true,
+        createdAt: true,
+      },
+    });
+
+    if (!report) {
+      throw new NotFoundException('Report not found');
+    }
+
+    return {
+      id: report.id,
+      type: report.type,
+      description: report.description,
+      location_text: report.locationText,
+      public_state: report.publicState,
+      created_at: report.createdAt.toISOString(),
+    };
   }
 
   async addEvidence(reportId: string, files: Express.Multer.File[]) {

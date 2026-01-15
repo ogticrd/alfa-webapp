@@ -30,9 +30,9 @@
 
 ## Public API (v1)
 - [x] POST /api/v1/reports (create report)
-- [ ] POST /api/v1/reports/{id}/evidence
-- [ ] GET /api/v1/reports (public list)
-- [ ] GET /api/v1/reports/{id} (public detail)
+- [x] POST /api/v1/reports/{id}/evidence
+- [x] GET /api/v1/reports (public list)
+- [x] GET /api/v1/reports/{id} (public detail)
 
 ## Backoffice API (v1)
 - [ ] GET /api/v1/admin/reports
