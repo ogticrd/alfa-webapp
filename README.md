@@ -22,6 +22,7 @@ docker compose up --build
   - Bucket precreado: `alfa-evidence`
   - Console login: `alfa` / `alfa-minio` (verifica el bucket en `Buckets`)
   - CLI (AWS): `AWS_ACCESS_KEY_ID=alfa AWS_SECRET_ACCESS_KEY=alfa-minio aws s3 ls --endpoint-url http://localhost:9000`
+  - Script: `./scripts/verify-minio.sh`
 
 ## Configuracion de entorno
 Copia `.env.example` a `.env` y ajusta `DATABASE_URL`.
