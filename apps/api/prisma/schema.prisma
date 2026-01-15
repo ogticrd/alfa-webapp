@@ -34,6 +34,15 @@ enum PublicState {
   hidden
 }
 
+enum EvidenceType {
+  photo
+  video
+}
+
+enum StorageProvider {
+  s3
+}
+
 model Report {
   id                String           @id @default(uuid())
   createdAt         DateTime         @default(now())
@@ -51,8 +60,24 @@ model Report {
   operationalState  OperationalState @default(in_progress)
   publicState       PublicState      @default(received)
   internalSubreason String?
+  evidence          Evidence[]
 
   @@index([approvalState, operationalState])
   @@index([type])
   @@index([createdAt])
+}
+
+model Evidence {
+  id               String          @id @default(uuid())
+  reportId         String
+  type             EvidenceType
+  storageProvider  StorageProvider @default(s3)
+  storageKey       String
+  originalFilename String
+  mimeType         String
+  sizeBytes        Int
+  createdAt        DateTime        @default(now())
+  report           Report          @relation(fields: [reportId], references: [id], onDelete: Cascade)
+
+  @@index([reportId])
 }

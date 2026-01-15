@@ -7,6 +7,11 @@ services:
       POSTGRES_DB: alfa
     ports:
       - "5433:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U alfa -d alfa"]
+      interval: 2s
+      timeout: 5s
+      retries: 20
 
   api-test:
     build:
@@ -21,8 +26,10 @@ services:
       S3_BUCKET: ${S3_BUCKET_TEST:-alfa-evidence}
       S3_REGION: ${S3_REGION_TEST:-us-east-1}
     depends_on:
-      - db
-      - minio
+      db:
+        condition: service_healthy
+      minio:
+        condition: service_started
     command: ["/bin/sh", "-c", "npx prisma migrate deploy && npm run test:e2e -- --runInBand"]
 
   minio:
@@ -42,9 +49,15 @@ services:
       - /bin/sh
       - -c
       - |
-        mc alias set local http://minio:9000 alfa alfa-minio
+        for i in $(seq 1 30); do
+          if mc alias set local http://minio:9000 alfa alfa-minio; then
+            break
+          fi
+          sleep 1
+        done
         mc mb -p local/alfa-evidence
         mc anonymous set none local/alfa-evidence
+        tail -f /dev/null
 
 volumes:
   minio_test_data:
