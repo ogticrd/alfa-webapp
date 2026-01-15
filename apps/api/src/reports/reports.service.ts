@@ -1,6 +1,7 @@
 import { BadRequestException, Inject, Injectable } from '@nestjs/common';
 import { CreateReportDto } from './dto/create-report.dto';
-import { REPORTS_REPOSITORY, ReportsRepository } from './reports.repository';
+import { REPORTS_REPOSITORY } from './reports.repository';
+import type { ReportsRepository } from './reports.repository';
 
 @Injectable()
 export class ReportsService {
