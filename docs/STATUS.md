@@ -24,7 +24,7 @@
 ## Data model & persistence
 - [x] Prisma setup and migrations (Report)
 - [x] Repository pattern for Report
-- [ ] Evidence model + migration
+- [x] Evidence model + migration
 - [ ] Notification model + migration (Phase 1B)
 - [ ] AuditLog model + migration (Phase 1B)
 
@@ -47,8 +47,8 @@
 - [ ] Notification dispatch on state changes (Phase 1B)
 
 ## Storage
-- [ ] Local storage adapter for evidence
-- [ ] S3-compatible adapter for production
+- [x] Local storage adapter for evidence (MinIO)
+- [x] S3-compatible adapter for production
 
 ## Observability
 - [ ] Structured logging (Phase 1B)
