@@ -37,3 +37,4 @@
 - Never expose PII in public endpoints; verify DTO separation.
 - Use `.env` for local config and avoid committing secrets.
 - Evidence files must remain private and accessible only through backoffice endpoints.
+- For local vs Supabase, set `DATABASE_URL` (see `.env.example`).
