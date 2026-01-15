@@ -1,0 +1,53 @@
+import { Test } from '@nestjs/testing';
+import { INestApplication, ValidationPipe } from '@nestjs/common';
+import request from 'supertest';
+import { AppModule } from '../src/app.module';
+
+describe('Reports (e2e)', () => {
+  let app: INestApplication;
+
+  beforeAll(async () => {
+    const moduleRef = await Test.createTestingModule({
+      imports: [AppModule],
+    }).compile();
+
+    app = moduleRef.createNestApplication();
+    app.setGlobalPrefix('api/v1');
+    app.useGlobalPipes(new ValidationPipe({ whitelist: true, transform: true }));
+    await app.init();
+  });
+
+  afterAll(async () => {
+    await app.close();
+  });
+
+  it('creates a report with consent', async () => {
+    await request(app.getHttpServer())
+      .post('/api/v1/reports')
+      .send({
+        type: 'abuse',
+        description: 'Report details for testing',
+        location_text: 'Street 123',
+        location_lat: -12.05,
+        location_lng: -77.03,
+        contact_email: 'a@b.com',
+        contact_consent: true,
+      })
+      .expect(201);
+  });
+
+  it('rejects contact without consent', async () => {
+    await request(app.getHttpServer())
+      .post('/api/v1/reports')
+      .send({
+        type: 'abuse',
+        description: 'Report details for testing',
+        location_text: 'Street 123',
+        location_lat: -12.05,
+        location_lng: -77.03,
+        contact_email: 'a@b.com',
+        contact_consent: false,
+      })
+      .expect(400);
+  });
+});
