@@ -1,0 +1,58 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum TechState {
+  not_started
+  submitted
+  received
+  failed
+}
+
+enum ApprovalState {
+  pending
+  approved
+  rejected
+}
+
+enum OperationalState {
+  in_progress
+  resolved
+  unresolved
+}
+
+enum PublicState {
+  received
+  in_progress
+  resolved
+  unresolved
+  hidden
+}
+
+model Report {
+  id                String           @id @default(uuid())
+  createdAt         DateTime         @default(now())
+  updatedAt         DateTime         @updatedAt
+  type              String
+  description       String
+  locationText      String
+  locationLat       Float
+  locationLng       Float
+  contactEmail      String?
+  contactWhatsapp   String?
+  contactConsent    Boolean
+  techState         TechState        @default(received)
+  approvalState     ApprovalState    @default(pending)
+  operationalState  OperationalState @default(in_progress)
+  publicState       PublicState      @default(received)
+  internalSubreason String?
+
+  @@index([approvalState, operationalState])
+  @@index([type])
+  @@index([createdAt])
+}
