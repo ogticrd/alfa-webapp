@@ -25,13 +25,13 @@ export default function SiteHeader() {
           </a>
           <a
             className="transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-            href="/#faq"
+            href="/preguntas-frecuentes"
           >
             Preguntas frecuentes
           </a>
           <a
             className="transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-            href="/#privacidad"
+            href="/privacidad"
           >
             Privacidad
           </a>

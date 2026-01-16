@@ -90,19 +90,30 @@ function Stepper({ currentStep }: { currentStep: number }) {
               <div
                 className={`flex h-7 w-7 items-center justify-center rounded-full text-xs font-semibold ${
                   isComplete
-                    ? "bg-success"
+                    ? ""
                     : isCurrent
                       ? "bg-primary text-primary-foreground"
                       : "bg-muted text-muted-foreground"
                 }`}
+                style={
+                  isComplete
+                    ? {
+                        backgroundColor: "#16a34a",
+                        color: "#faf7f2",
+                      }
+                    : undefined
+                }
               >
-                {isComplete ? (
-                  <img alt="" className="h-3 w-3" src={imgCheck} />
-                ) : (
-                  index + 1
-                )}
+                {index + 1}
               </div>
-              <span className="font-medium text-primary">{step}</span>
+                <span
+                  className={`font-medium ${
+                    isComplete ? "" : "text-primary"
+                  }`}
+                  style={isComplete ? { color: "#16a34a" } : undefined}
+                >
+                  {step}
+                </span>
             </div>
             {index < steps.length - 1 && (
               <div
@@ -169,14 +180,23 @@ function SelectField({
         {label} {required ? <span className="text-primary">*</span> : ""}
       </span>
       <div className="relative">
-        <select className="w-full appearance-none rounded-md border border-border bg-white px-3 py-2 text-sm text-muted-foreground">
+        <select className="w-full appearance-none rounded-md border border-border bg-white px-3 py-2 pr-10 text-sm text-muted-foreground">
           <option>{placeholder}</option>
         </select>
-        <img
-          alt=""
-          className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2"
-          src={imgChevron}
-        />
+        <svg
+          aria-hidden="true"
+          className="pointer-events-none absolute right-3 top-1/2 h-3 w-3 -translate-y-1/2 text-muted-foreground"
+          fill="none"
+          viewBox="0 0 24 24"
+        >
+          <path
+            d="M6 9l6 6 6-6"
+            stroke="currentColor"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth="1.6"
+          />
+        </svg>
       </div>
     </label>
   );
@@ -226,13 +246,17 @@ export default function ReportWizard() {
   const [currentStep, setCurrentStep] = useState(1);
   const [selectedType, setSelectedType] = useState(reportTypes[0].title);
   const [followUp, setFollowUp] = useState(false);
+  const [cedula, setCedula] = useState("");
+  const [isCedulaValidated, setIsCedulaValidated] = useState(false);
 
   const handleNext = () => {
     setCurrentStep((step) => Math.min(step + 1, steps.length));
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const handleBack = () => {
     setCurrentStep((step) => Math.max(step - 1, 1));
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   return (
@@ -514,16 +538,49 @@ export default function ReportWizard() {
                 <h2 className="text-base font-semibold text-primary">Datos personales</h2>
                 <div className="mt-4 flex flex-col gap-4">
                   <div className="grid gap-4 md:grid-cols-[1fr_1fr]">
-                    <InputField
-                      label="Cedula"
-                      placeholder="0-000000-000"
-                      rightElement={
-                        <button className="rounded-md border border-primary px-3 py-2 text-xs font-medium text-primary transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background">
+                    <label className="flex w-full flex-col gap-2 text-sm text-primary">
+                      <span className="font-medium">Cédula</span>
+                      <div className="relative">
+                        <input
+                          className="w-full rounded-md border border-border bg-white px-3 py-2 text-sm text-primary placeholder:text-muted-foreground"
+                          placeholder="000-000000-0"
+                          type="text"
+                          value={cedula}
+                          onChange={(event) => {
+                            const digits = event.target.value.replace(/\D/g, "").slice(0, 10);
+                            const formatted = [
+                              digits.slice(0, 3),
+                              digits.slice(3, 9),
+                              digits.slice(9, 10),
+                            ]
+                              .filter(Boolean)
+                              .join("-");
+                            setCedula(formatted);
+                            setIsCedulaValidated(false);
+                          }}
+                        />
+                        <button
+                          className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md border border-primary px-3 py-1.5 text-xs font-medium text-primary transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                          type="button"
+                          onClick={() => {
+                            const digits = cedula.replace(/\D/g, "");
+                            setIsCedulaValidated(digits.length === 10);
+                          }}
+                        >
                           Validar
                         </button>
-                      }
-                    />
-                    <InputField label="Nombre Completo" placeholder="Nombre completo" />
+                      </div>
+                    </label>
+                    {isCedulaValidated ? (
+                      <label className="flex w-full flex-col gap-2 text-sm text-primary">
+                        <span className="font-medium">Su primer nombre es</span>
+                        <input
+                          className="rounded-md border border-border bg-muted px-3 py-2 text-sm text-primary"
+                          readOnly
+                          value="María"
+                        />
+                      </label>
+                    ) : null}
                   </div>
                 </div>
                 <h2 className="mt-6 text-base font-semibold text-primary">Contacto</h2>
