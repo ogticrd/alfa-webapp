@@ -1,16 +1,17 @@
-import { IsOptional, IsString } from 'class-validator';
+import { IsEnum, IsOptional, IsString } from 'class-validator';
 import { ApiPropertyOptional } from '@nestjs/swagger';
+import { ApprovalState, OperationalState } from '@prisma/client';
 
 export class AdminReportsQueryDto {
   @IsOptional()
-  @IsString()
-  @ApiPropertyOptional({ example: 'pending' })
-  approval_state?: string;
+  @IsEnum(ApprovalState)
+  @ApiPropertyOptional({ example: 'pending', enum: ApprovalState })
+  approval_state?: ApprovalState;
 
   @IsOptional()
-  @IsString()
-  @ApiPropertyOptional({ example: 'in_progress' })
-  operational_state?: string;
+  @IsEnum(OperationalState)
+  @ApiPropertyOptional({ example: 'in_progress', enum: OperationalState })
+  operational_state?: OperationalState;
 
   @IsOptional()
   @IsString()

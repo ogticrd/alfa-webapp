@@ -1,5 +1,6 @@
-import { IsDateString, IsOptional, IsString } from 'class-validator';
+import { IsDateString, IsEnum, IsOptional, IsString } from 'class-validator';
 import { ApiPropertyOptional } from '@nestjs/swagger';
+import { PublicState } from '@prisma/client';
 
 export class PublicReportsQueryDto {
   @IsOptional()
@@ -8,9 +9,9 @@ export class PublicReportsQueryDto {
   type?: string;
 
   @IsOptional()
-  @IsString()
-  @ApiPropertyOptional({ example: 'received' })
-  public_state?: string;
+  @IsEnum(PublicState)
+  @ApiPropertyOptional({ example: 'received', enum: PublicState })
+  public_state?: PublicState;
 
   @IsOptional()
   @IsDateString()
