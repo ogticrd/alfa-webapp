@@ -100,17 +100,14 @@ export default function Home() {
           </nav>
           <a
             className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
-            href="#reportar"
+            href="/reportar"
           >
             Reportar incidencia
           </a>
         </div>
       </header>
 
-      <section
-        id="inicio"
-        className="relative overflow-hidden bg-muted"
-      >
+      <section id="inicio" className="relative overflow-hidden bg-muted">
         <div className="absolute inset-0">
           <img
             alt="Perro en rescate"
@@ -135,7 +132,7 @@ export default function Home() {
             <div className="mt-6 flex flex-wrap gap-4">
               <a
                 className="rounded-md bg-primary-foreground px-5 py-2 text-sm font-medium text-primary"
-                href="#reportar"
+                href="/reportar"
               >
                 Reportar incidencia
               </a>
@@ -281,11 +278,7 @@ export default function Home() {
           <img alt="Decoración" className="h-full w-full" src={imgPawSmallLeft} />
         </div>
         <div className="absolute right-6 top-10 hidden h-20 w-20 rotate-[15deg] lg:block">
-          <img
-            alt="Decoración"
-            className="h-full w-full"
-            src={imgPawSmallRight}
-          />
+          <img alt="Decoración" className="h-full w-full" src={imgPawSmallRight} />
         </div>
         <div className="mx-auto max-w-6xl px-6">
           <h2 className="text-center text-xl font-semibold text-primary">
@@ -329,7 +322,7 @@ export default function Home() {
           </p>
           <a
             className="rounded-md bg-primary-foreground px-5 py-2 text-sm font-medium text-primary"
-            href="#reportar"
+            href="/reportar"
           >
             Reportar una incidencia
           </a>
