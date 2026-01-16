@@ -106,14 +106,14 @@ export default function Home() {
             </p>
             <div className="mt-6 flex flex-wrap gap-4">
               <a
-                className="rounded-md bg-primary-foreground px-5 py-2 text-sm font-medium text-primary"
+                className="rounded-md bg-primary-foreground px-5 py-2 text-sm font-medium text-primary transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                 href="/reportar"
               >
                 Reportar incidencia
               </a>
               <a
-                className="rounded-md border border-primary-foreground/50 px-5 py-2 text-sm font-medium text-primary-foreground"
-                href="#directorios"
+                className="rounded-md border border-primary-foreground/50 px-5 py-2 text-sm font-medium text-primary-foreground transition-colors hover:border-primary-foreground hover:bg-primary-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                href="/directorios"
               >
                 Directorios
               </a>
@@ -239,7 +239,7 @@ export default function Home() {
           </div>
           <div className="mt-10 text-center">
             <a
-              className="inline-flex rounded-md border border-border bg-muted px-4 py-2 text-sm font-medium text-primary"
+              className="inline-flex rounded-md border border-border bg-muted px-4 py-2 text-sm font-medium text-primary transition-colors hover:bg-secondary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"
               href="/directorios"
             >
               Ver directorio completo
@@ -262,7 +262,7 @@ export default function Home() {
           <div className="mt-8 flex items-center justify-center gap-4">
             <button
               aria-label="Anterior"
-              className="flex h-8 w-8 items-center justify-center rounded-full border border-border bg-white text-primary/60"
+              className="flex h-8 w-8 items-center justify-center rounded-full border border-border bg-white text-primary/60 transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
               <img alt="Anterior" className="h-4 w-4" src={imgArrowLeft} />
             </button>
@@ -278,7 +278,7 @@ export default function Home() {
             </div>
             <button
               aria-label="Siguiente"
-              className="flex h-8 w-8 items-center justify-center rounded-full border border-border bg-white text-primary"
+              className="flex h-8 w-8 items-center justify-center rounded-full border border-border bg-white text-primary transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
               <img alt="Siguiente" className="h-4 w-4" src={imgArrowRight} />
             </button>
@@ -296,7 +296,7 @@ export default function Home() {
             clínicas veterinarias. Actúa ahora.
           </p>
           <a
-            className="rounded-md bg-primary-foreground px-5 py-2 text-sm font-medium text-primary"
+            className="rounded-md bg-primary-foreground px-5 py-2 text-sm font-medium text-primary transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             href="/reportar"
           >
             Reportar una incidencia

@@ -90,7 +90,7 @@ function Stepper({ currentStep }: { currentStep: number }) {
               <div
                 className={`flex h-7 w-7 items-center justify-center rounded-full text-xs font-semibold ${
                   isComplete
-                    ? "bg-green-600"
+                    ? "bg-success"
                     : isCurrent
                       ? "bg-primary text-primary-foreground"
                       : "bg-muted text-muted-foreground"
@@ -107,7 +107,7 @@ function Stepper({ currentStep }: { currentStep: number }) {
             {index < steps.length - 1 && (
               <div
                 className={`hidden h-px w-14 rounded-full sm:block ${
-                  index < currentStep - 1 ? "bg-green-600" : "bg-border"
+                  index < currentStep - 1 ? "bg-success" : "bg-border"
                 }`}
               />
             )}
@@ -203,8 +203,8 @@ function ActionBar({
         <button
           className={`rounded-md px-4 py-2 text-sm font-medium ${
             currentStep === 1
-              ? "text-muted-foreground"
-              : "bg-muted text-primary"
+              ? "cursor-not-allowed text-muted-foreground"
+              : "bg-muted text-primary transition-colors hover:bg-secondary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           }`}
           disabled={currentStep === 1}
           onClick={onBack}
@@ -212,7 +212,7 @@ function ActionBar({
           Atras
         </button>
         <button
-          className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
+          className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           onClick={onNext}
         >
           {nextLabel}
@@ -310,7 +310,7 @@ export default function ReportWizard() {
                 const isSelected = selectedType === type.title;
                 return (
                   <button
-                    className={`flex h-full flex-col items-center rounded-lg border border-border bg-white px-6 py-8 text-center transition ${
+                    className={`flex h-full flex-col items-center rounded-lg border border-border bg-white px-6 py-8 text-center transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
                       isSelected ? "ring-2 ring-primary" : "hover:border-primary/40"
                     }`}
                     key={type.id}
@@ -363,7 +363,7 @@ export default function ReportWizard() {
                 <p className="mt-3 text-sm text-muted-foreground">
                   Arrastra y suelta archivos aqui o
                 </p>
-                <button className="mt-3 rounded-md border border-border px-4 py-2 text-xs font-medium text-primary">
+                <button className="mt-3 rounded-md border border-border px-4 py-2 text-xs font-medium text-primary transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background">
                   Seleccionar archivos
                 </button>
               </div>
@@ -377,7 +377,7 @@ export default function ReportWizard() {
               <div className="mt-4 grid gap-4 md:grid-cols-[1fr_1fr_auto]">
                 <InputField label="Fecha" placeholder="06 Octubre, 2023" />
                 <InputField label="Hora" placeholder="14:55" />
-                <button className="h-10 self-end rounded-md border border-border px-4 text-xs font-medium text-primary">
+                <button className="h-10 self-end rounded-md border border-border px-4 text-xs font-medium text-primary transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background">
                   Cambiar horario
                 </button>
               </div>
@@ -453,7 +453,7 @@ export default function ReportWizard() {
                 incidente. Puede usar el boton para detectar automaticamente su
                 ubicacion o mover el pin en el mapa para seleccionar manualmente.
               </p>
-              <button className="mt-4 inline-flex items-center gap-2 rounded-md border border-border px-3 py-2 text-xs font-medium text-primary">
+              <button className="mt-4 inline-flex items-center gap-2 rounded-md border border-border px-3 py-2 text-xs font-medium text-primary transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background">
                 <span className="h-4 w-4 rounded-full border border-primary" />
                 Usar mi ubicacion
               </button>
@@ -493,8 +493,9 @@ export default function ReportWizard() {
                   de la incidencia reportada?
                 </p>
                 <button
-                  className={`relative h-6 w-11 rounded-full transition ${
-                    followUp ? "bg-green-600" : "bg-muted"
+                  aria-pressed={followUp}
+                  className={`relative h-6 w-11 rounded-full transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
+                    followUp ? "bg-success" : "bg-muted"
                   }`}
                   onClick={() => setFollowUp((value) => !value)}
                   type="button"
@@ -517,7 +518,7 @@ export default function ReportWizard() {
                       label="Cedula"
                       placeholder="0-000000-000"
                       rightElement={
-                        <button className="rounded-md border border-primary px-3 py-2 text-xs font-medium text-primary">
+                        <button className="rounded-md border border-primary px-3 py-2 text-xs font-medium text-primary transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background">
                           Validar
                         </button>
                       }
@@ -557,7 +558,7 @@ export default function ReportWizard() {
           <section className="mx-auto max-w-5xl space-y-6 px-6 pb-16">
             <div className="rounded-lg border border-border bg-white p-10">
               <div className="flex flex-col items-center text-center">
-                <div className="flex h-16 w-16 items-center justify-center rounded-full bg-green-600">
+                <div className="flex h-16 w-16 items-center justify-center rounded-full bg-success">
                   <img alt="" className="h-6 w-6" src={imgCheck} />
                 </div>
                 <h2 className="mt-4 text-xl font-semibold text-primary">
@@ -577,7 +578,7 @@ export default function ReportWizard() {
                     ID del Reporte:
                   </p>
                   <p className="mt-2 text-2xl font-bold text-primary">INC-23875649</p>
-                  <button className="mt-3 inline-flex items-center gap-2 rounded-md border border-border bg-white px-3 py-2 text-xs font-medium text-primary">
+                  <button className="mt-3 inline-flex items-center gap-2 rounded-md border border-border bg-white px-3 py-2 text-xs font-medium text-primary transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background">
                     <img alt="" className="h-4 w-4" src={imgCopy} />
                     Copiar ID
                   </button>
@@ -602,11 +603,11 @@ export default function ReportWizard() {
                 revisara su caso a la brevedad.
               </p>
               <div className="mt-6 flex flex-wrap justify-center gap-3">
-                <button className="rounded-md bg-primary px-4 py-2 text-xs font-medium text-primary-foreground">
+                <button className="rounded-md bg-primary px-4 py-2 text-xs font-medium text-primary-foreground transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background">
                   Ver directorios
                 </button>
                 <button
-                  className="rounded-md bg-muted px-4 py-2 text-xs font-medium text-primary"
+                  className="rounded-md bg-muted px-4 py-2 text-xs font-medium text-primary transition-colors hover:bg-secondary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                   onClick={() => setCurrentStep(1)}
                 >
                   Volver al inicio

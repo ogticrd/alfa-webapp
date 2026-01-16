@@ -20,7 +20,7 @@ export default function SiteFooter() {
           </p>
           <div className="flex items-center gap-3">
             <a
-              className="h-6 w-6"
+              className="h-6 w-6 rounded-full transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"
               href="https://www.facebook.com"
               rel="noreferrer"
               target="_blank"
@@ -28,7 +28,7 @@ export default function SiteFooter() {
               <img alt="Facebook" className="h-full w-full" src={imgFacebook} />
             </a>
             <a
-              className="h-6 w-6"
+              className="h-6 w-6 rounded-full transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"
               href="https://www.twitter.com"
               rel="noreferrer"
               target="_blank"
@@ -36,7 +36,7 @@ export default function SiteFooter() {
               <img alt="Twitter" className="h-full w-full" src={imgTwitter} />
             </a>
             <a
-              className="h-6 w-6"
+              className="h-6 w-6 rounded-full transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"
               href="https://www.instagram.com"
               rel="noreferrer"
               target="_blank"
@@ -49,16 +49,28 @@ export default function SiteFooter() {
           <p className="text-sm font-semibold text-sidebar-foreground">
             Enlaces principales
           </p>
-          <a className="block" href="/">
+          <a
+            className="block transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            href="/"
+          >
             Inicio
           </a>
-          <a className="block" href="/reportar">
+          <a
+            className="block transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            href="/reportar"
+          >
             Reportar incidencia
           </a>
-          <a className="block" href="/directorios">
+          <a
+            className="block transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            href="/directorios"
+          >
             Directorios
           </a>
-          <a className="block" href="/#faq">
+          <a
+            className="block transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            href="/#faq"
+          >
             Preguntas frecuentes
           </a>
         </div>
@@ -66,13 +78,22 @@ export default function SiteFooter() {
           <p className="text-sm font-semibold text-sidebar-foreground">
             Directorios
           </p>
-          <a className="block" href="/directorios/albergues">
+          <a
+            className="block transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            href="/directorios/albergues"
+          >
             Albergues
           </a>
-          <a className="block" href="/directorios/clinicas">
+          <a
+            className="block transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            href="/directorios/clinicas"
+          >
             Clínicas veterinarias
           </a>
-          <a className="block" href="/directorios/refugios">
+          <a
+            className="block transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            href="/directorios/refugios"
+          >
             Refugios y casas de adopción
           </a>
         </div>
@@ -80,25 +101,37 @@ export default function SiteFooter() {
           <p className="text-sm font-semibold text-sidebar-foreground" id="privacidad">
             Legal
           </p>
-          <a className="block" href="/#privacidad">
+          <a
+            className="block transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            href="/#privacidad"
+          >
             Política de privacidad
           </a>
-          <a className="block" href="/#privacidad">
+          <a
+            className="block transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            href="/#privacidad"
+          >
             Términos y condiciones
           </a>
           <p className="pt-4 text-sm font-semibold text-sidebar-foreground">
             Contacto
           </p>
-          <a className="block" href="mailto:contacto@portalalfa.org">
+          <a
+            className="block transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            href="mailto:contacto@portalalfa.org"
+          >
             contacto@portalalfa.org
           </a>
-          <a className="block" href="tel:+34911234567">
-            +34 91 123 45 67
+          <a
+            className="block transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            href="tel:8093334455"
+          >
+            809-333-4455
           </a>
         </div>
       </div>
       <div className="mx-auto mt-10 flex max-w-6xl flex-col gap-2 px-6 text-xs text-muted-foreground md:flex-row md:items-center md:justify-between">
-        <p>© 2023 Portal ALFA. Todos los derechos reservados.</p>
+        <p>© 2026 Portal ALFA. Todos los derechos reservados.</p>
         <p>Desarrollado por Fundación LASO</p>
       </div>
     </footer>
