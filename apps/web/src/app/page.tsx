@@ -1,32 +1,30 @@
-const imgRectangle1 = "https://www.figma.com/api/mcp/asset/d38ed93f-122c-4a54-adbf-d884732b20e6";
-const imgRectangle6 = "https://www.figma.com/api/mcp/asset/67f533eb-7cb4-4193-946c-ccb5c5e48e0a";
-const imgRectangle7 = "https://www.figma.com/api/mcp/asset/b3939346-403e-49fa-bf83-89aea13c7ef8";
-const imgRectangle8 = "https://www.figma.com/api/mcp/asset/7b129b36-6c36-4bab-82f1-c2153e57d778";
+import SiteFooter from "../components/site-footer";
+import SiteHeader from "../components/site-header";
+
+const imgRectangle1 = "/assets/figma/asset-d38ed93f-122c-4a54-adbf-d884732b20e6.jpg";
+const imgRectangle6 = "/assets/figma/asset-67f533eb-7cb4-4193-946c-ccb5c5e48e0a.jpg";
+const imgRectangle7 = "/assets/figma/asset-b3939346-403e-49fa-bf83-89aea13c7ef8.png";
+const imgRectangle8 = "/assets/figma/asset-7b129b36-6c36-4bab-82f1-c2153e57d778.png";
 const imgCopiaDeDisenoSinTitulo21 =
-  "https://www.figma.com/api/mcp/asset/57c5c815-cfbf-462a-ab44-87cc742ccee0";
+  "/assets/figma/asset-57c5c815-cfbf-462a-ab44-87cc742ccee0.png";
 const imgDoctorPets =
-  "https://www.figma.com/api/mcp/asset/6fe64df9-96d1-4a68-bf53-48a9938e90ac";
+  "/assets/figma/asset-6fe64df9-96d1-4a68-bf53-48a9938e90ac.svg";
 const imgNotificationsRed =
-  "https://www.figma.com/api/mcp/asset/95ccc13f-e71e-4403-a365-6127c2c3c740";
+  "/assets/figma/asset-95ccc13f-e71e-4403-a365-6127c2c3c740.svg";
 const imgManWithDogRescue =
-  "https://www.figma.com/api/mcp/asset/bd978c7e-850e-4a15-b85a-731f121f9636";
-const imgGroup = "https://www.figma.com/api/mcp/asset/409ef869-dbe8-4ab7-b6de-febfebf308b7";
-const imgFacebook = "https://www.figma.com/api/mcp/asset/c6d9ea51-64f1-4fbc-961b-93f9fde59231";
-const imgTwitter = "https://www.figma.com/api/mcp/asset/d568fa32-00de-482e-a426-8474748ba04e";
-const imgInstagram =
-  "https://www.figma.com/api/mcp/asset/4edb6167-b6ba-4d86-ac8f-ff8df13db1bf";
+  "/assets/figma/asset-bd978c7e-850e-4a15-b85a-731f121f9636.svg";
 const imgPawLarge =
-  "https://www.figma.com/api/mcp/asset/dc26018e-7c86-4ccc-abac-95cf0a8735dc";
-const imgPath2 = "https://www.figma.com/api/mcp/asset/ab074ebd-74d5-4fdb-810f-e623e5ddc693";
-const imgPath1 = "https://www.figma.com/api/mcp/asset/65ccd682-df9c-44d0-b1b5-35b4d807c533";
+  "/assets/figma/asset-dc26018e-7c86-4ccc-abac-95cf0a8735dc.svg";
+const imgPath2 = "/assets/figma/asset-ab074ebd-74d5-4fdb-810f-e623e5ddc693.svg";
+const imgPath1 = "/assets/figma/asset-65ccd682-df9c-44d0-b1b5-35b4d807c533.svg";
 const imgEllipse3 =
-  "https://www.figma.com/api/mcp/asset/87d57a58-c97d-45cd-8cb4-41c221a0c614";
+  "/assets/figma/asset-87d57a58-c97d-45cd-8cb4-41c221a0c614.svg";
 const imgPawSmallLeft =
-  "https://www.figma.com/api/mcp/asset/00447307-eb53-423b-9fad-7b2ec1728f06";
+  "/assets/figma/asset-00447307-eb53-423b-9fad-7b2ec1728f06.svg";
 const imgPawSmallRight =
-  "https://www.figma.com/api/mcp/asset/2c0ef2f0-508a-42ed-beae-78b238309d5f";
-const imgArrowLeft = "https://www.figma.com/api/mcp/asset/e69afd14-4efe-44f7-80ee-6095f1703a85";
-const imgArrowRight = "https://www.figma.com/api/mcp/asset/30323212-55de-4226-a17c-97d6d704d8ae";
+  "/assets/figma/asset-2c0ef2f0-508a-42ed-beae-78b238309d5f.svg";
+const imgArrowLeft = "/assets/figma/asset-e69afd14-4efe-44f7-80ee-6095f1703a85.svg";
+const imgArrowRight = "/assets/figma/asset-30323212-55de-4226-a17c-97d6d704d8ae.svg";
 
 const directoryCards = [
   {
@@ -82,30 +80,7 @@ const steps = [
 export default function Home() {
   return (
     <div className="bg-background text-foreground">
-      <header className="border-b border-border/40 bg-white">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-          <div className="flex items-center gap-3">
-            <div className="relative h-7 w-7">
-              <img alt="Portal ALFA" className="h-full w-full" src={imgGroup} />
-            </div>
-            <span className="text-lg font-semibold text-primary">Portal ALFA</span>
-          </div>
-          <nav className="hidden items-center gap-8 text-sm font-medium text-muted-foreground md:flex">
-            <a className="text-primary" href="#inicio">
-              Inicio
-            </a>
-            <a href="#directorios">Directorios</a>
-            <a href="#faq">Preguntas frecuentes</a>
-            <a href="#privacidad">Privacidad</a>
-          </nav>
-          <a
-            className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
-            href="/reportar"
-          >
-            Reportar incidencia
-          </a>
-        </div>
-      </header>
+      <SiteHeader />
 
       <section id="inicio" className="relative overflow-hidden bg-muted">
         <div className="absolute inset-0">
@@ -265,7 +240,7 @@ export default function Home() {
           <div className="mt-10 text-center">
             <a
               className="inline-flex rounded-md border border-border bg-muted px-4 py-2 text-sm font-medium text-primary"
-              href="#directorios"
+              href="/directorios"
             >
               Ver directorio completo
             </a>
@@ -329,67 +304,7 @@ export default function Home() {
         </div>
       </section>
 
-      <footer className="bg-muted py-14" id="faq">
-        <div className="mx-auto grid max-w-6xl gap-10 px-6 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
-          <div className="space-y-4">
-            <div className="flex items-center gap-3">
-              <img alt="Portal ALFA" className="h-7 w-7" src={imgGroup} />
-              <span className="text-lg font-semibold text-primary">
-                Portal ALFA
-              </span>
-            </div>
-            <p className="text-xs text-muted-foreground">
-              Plataforma digital para reportar incidencias y coordinar apoyo
-              mediante una red de instituciones y ciudadanos comprometidos con
-              el bienestar animal.
-            </p>
-            <div className="flex items-center gap-3">
-              <a className="h-6 w-6" href="#">
-                <img alt="Facebook" className="h-full w-full" src={imgFacebook} />
-              </a>
-              <a className="h-6 w-6" href="#">
-                <img alt="Twitter" className="h-full w-full" src={imgTwitter} />
-              </a>
-              <a className="h-6 w-6" href="#">
-                <img alt="Instagram" className="h-full w-full" src={imgInstagram} />
-              </a>
-            </div>
-          </div>
-          <div className="space-y-3 text-xs text-muted-foreground">
-            <p className="text-sm font-semibold text-sidebar-foreground">
-              Enlaces principales
-            </p>
-            <p>Inicio</p>
-            <p>Reportar incidencia</p>
-            <p>Directorios</p>
-            <p>Preguntas frecuentes</p>
-          </div>
-          <div className="space-y-3 text-xs text-muted-foreground">
-            <p className="text-sm font-semibold text-sidebar-foreground">
-              Directorios
-            </p>
-            <p>Albergues</p>
-            <p>Clínicas veterinarias</p>
-            <p>Refugios y casas de adopción</p>
-          </div>
-          <div className="space-y-3 text-xs text-muted-foreground">
-            <p className="text-sm font-semibold text-sidebar-foreground" id="privacidad">
-              Legal
-            </p>
-            <p>Política de privacidad</p>
-            <p>Términos y condiciones</p>
-            <p className="pt-4 text-sm font-semibold text-sidebar-foreground">
-              Contacto
-            </p>
-            <p>contacto@portalalfa.org</p>
-            <p>+34 91 123 45 67</p>
-          </div>
-        </div>
-        <div className="mx-auto mt-10 flex max-w-6xl flex-col gap-2 px-6 text-xs text-muted-foreground md:flex-row md:items-center md:justify-between">
-          <p>© 2023 Portal ALFA. Todos los derechos reservados.</p>
-          <p>Desarrollado por Fundación LASO</p>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }
