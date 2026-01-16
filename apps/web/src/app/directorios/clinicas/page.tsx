@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
 import SiteFooter from "../../../components/site-footer";
 import SiteHeader from "../../../components/site-header";
 const imgCard = "/assets/figma/asset-e3e39dbb-7190-4331-8040-e5efe51881c6.png";
@@ -57,6 +60,13 @@ const clinics = [
     phone: "+34 91 234 56 78",
     hours: "Lun-Vie: 9:00-18:00, Sáb: 10:00-14:00",
   },
+];
+
+const filterOptions = [
+  "Abierto ahora",
+  "Servicio de urgencias",
+  "Hospitalización",
+  "Animales exóticos",
 ];
 
 
@@ -120,9 +130,75 @@ function ChevronRightIcon() {
 
 function StatusBadge({ status }: { status: string }) {
   return (
-    <span className="rounded-md bg-emerald-500 px-2 py-0.5 text-[10px] font-semibold text-white">
+    <span className="rounded-md bg-success px-2 py-0.5 text-[10px] font-semibold text-white">
       {status}
     </span>
+  );
+}
+
+function FilterDropdown() {
+  const [open, setOpen] = useState(false);
+  const containerRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (!open) {
+      return;
+    }
+
+    const handleClick = (event: MouseEvent) => {
+      if (!containerRef.current) {
+        return;
+      }
+      if (!containerRef.current.contains(event.target as Node)) {
+        setOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClick);
+    return () => document.removeEventListener("mousedown", handleClick);
+  }, [open]);
+
+  return (
+    <div className="relative text-xs text-muted-foreground" ref={containerRef}>
+      <span>Filtrar por</span>
+      <button
+        aria-expanded={open}
+        className="mt-2 flex w-full items-center justify-between rounded-md border border-border bg-white px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+        onClick={() => setOpen((value) => !value)}
+        type="button"
+      >
+        3 seleccionados
+        <span className="text-xs">▾</span>
+      </button>
+      {open && (
+        <div className="absolute left-0 top-[72px] z-20 w-full rounded-md border border-border bg-white p-3 text-sm text-muted-foreground shadow-lg">
+          <div className="flex items-center justify-between">
+            <span>Buscar</span>
+            <button
+              className="text-xs transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              onClick={() => setOpen(false)}
+              type="button"
+            >
+              ×
+            </button>
+          </div>
+          <div className="mt-2 space-y-2">
+            {filterOptions.map((item) => (
+              <label key={item} className="flex items-center justify-between">
+                <span className="flex items-center gap-2">
+                  <input type="checkbox" defaultChecked={item !== "Animales exóticos"} />
+                  {item}
+                </span>
+                <span>21</span>
+              </label>
+            ))}
+          </div>
+          <button className="mt-3 w-full rounded-md bg-muted px-3 py-2 text-xs font-medium text-primary transition-colors hover:bg-secondary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background">
+            Limpiar filtros
+          </button>
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -132,7 +208,12 @@ export default function ClinicasPage() {
       <SiteHeader />
       <main className="mx-auto max-w-6xl px-6 pb-20 pt-8">
         <nav className="flex items-center gap-2 text-xs text-muted-foreground">
-          <span>Directorio</span>
+          <a
+            className="transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            href="/directorios"
+          >
+            Directorio
+          </a>
           <ChevronRightIcon />
           <span className="text-primary">Clínicas Veterinarias</span>
         </nav>
@@ -163,37 +244,7 @@ export default function ClinicasPage() {
                 <option>Sur</option>
               </select>
             </label>
-            <div className="relative text-xs text-muted-foreground">
-              <label>Filtrar por</label>
-              <div className="mt-2 rounded-md border border-border px-3 py-2 text-sm text-muted-foreground">
-                3 seleccionados
-              </div>
-              <div className="absolute left-0 top-[72px] w-full rounded-md border border-border bg-white p-3 text-sm text-muted-foreground shadow">
-                <div className="flex items-center justify-between">
-                  <span>Buscar</span>
-                  <span className="text-xs">×</span>
-                </div>
-                <div className="mt-2 space-y-2">
-                  {[
-                    "Abierto ahora",
-                    "Servicio de urgencias",
-                    "Hospitalización",
-                    "Animales exóticos",
-                  ].map((item) => (
-                    <label key={item} className="flex items-center justify-between">
-                      <span className="flex items-center gap-2">
-                        <input type="checkbox" defaultChecked={item !== "Animales exóticos"} />
-                        {item}
-                      </span>
-                      <span>21</span>
-                    </label>
-                  ))}
-                </div>
-                <button className="mt-3 w-full rounded-md bg-muted px-3 py-2 text-xs font-medium text-primary">
-                  Limpiar filtros
-                </button>
-              </div>
-            </div>
+            <FilterDropdown />
             <label className="text-xs text-muted-foreground">
               Ordenar por
               <select className="mt-2 w-full rounded-md border border-border px-3 py-2 text-sm text-muted-foreground">
@@ -202,10 +253,10 @@ export default function ClinicasPage() {
                 <option>Más recientes</option>
               </select>
             </label>
-            <button className="mt-6 h-10 rounded-md border border-border px-4 text-xs font-medium text-primary">
+            <button className="mt-6 h-10 rounded-md border border-border px-4 text-xs font-medium text-primary transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background">
               Limpiar
             </button>
-            <button className="mt-6 h-10 rounded-md bg-primary px-4 text-xs font-medium text-primary-foreground">
+            <button className="mt-6 h-10 rounded-md bg-primary px-4 text-xs font-medium text-primary-foreground transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background">
               Buscar
             </button>
           </div>
@@ -256,7 +307,7 @@ export default function ClinicasPage() {
                 </div>
               </div>
               <a
-                className="mt-4 rounded-md bg-primary px-3 py-2 text-center text-[11px] font-medium text-primary-foreground"
+                className="mt-4 rounded-md bg-primary px-3 py-2 text-center text-[11px] font-medium text-primary-foreground transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                 href="#"
               >
                 Ver detalles
@@ -266,18 +317,22 @@ export default function ClinicasPage() {
         </section>
 
         <div className="mt-8 flex items-center justify-center gap-2 text-sm text-muted-foreground">
-          <button className="px-3 py-2">Previous</button>
+          <button className="rounded-md px-3 py-2 transition-colors hover:bg-accent hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background">
+            Previous
+          </button>
           {[1, 2, 3, 4, 5, 6].map((page) => (
             <button
               key={page}
-              className={`h-10 w-10 rounded-md border border-border ${
+              className={`h-10 w-10 rounded-md border border-border transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
                 page === 1 ? "bg-white" : "border-transparent"
               }`}
             >
               {page}
             </button>
           ))}
-          <button className="px-3 py-2">Next</button>
+          <button className="rounded-md px-3 py-2 transition-colors hover:bg-accent hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background">
+            Next
+          </button>
         </div>
       </main>
       <SiteFooter />

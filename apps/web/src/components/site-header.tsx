@@ -11,13 +11,33 @@ export default function SiteHeader() {
           <span className="text-lg font-semibold text-primary">Portal ALFA</span>
         </a>
         <nav className="hidden items-center gap-8 text-sm font-medium text-muted-foreground md:flex">
-          <a href="/">Inicio</a>
-          <a href="/directorios">Directorios</a>
-          <a href="/#faq">Preguntas frecuentes</a>
-          <a href="/#privacidad">Privacidad</a>
+          <a
+            className="transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            href="/"
+          >
+            Inicio
+          </a>
+          <a
+            className="transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            href="/directorios"
+          >
+            Directorios
+          </a>
+          <a
+            className="transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            href="/#faq"
+          >
+            Preguntas frecuentes
+          </a>
+          <a
+            className="transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            href="/#privacidad"
+          >
+            Privacidad
+          </a>
         </nav>
         <a
-          className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
+          className="rounded-md border border-transparent bg-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow-sm transition-colors transition-shadow transition-transform hover:-translate-y-0.5 hover:border-primary hover:bg-primary-foreground hover:text-primary hover:shadow-md active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           href="/reportar"
         >
           Reportar incidencia

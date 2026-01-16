@@ -138,7 +138,7 @@ function ChevronRightIcon() {
 
 function StatusBadge({ status }: { status: string }) {
   return (
-    <span className="rounded-md bg-emerald-500 px-2 py-0.5 text-[10px] font-semibold text-white">
+    <span className="rounded-md bg-success px-2 py-0.5 text-[10px] font-semibold text-white">
       {status}
     </span>
   );
@@ -150,7 +150,12 @@ export default function RefugiosPage() {
       <SiteHeader />
       <main className="mx-auto max-w-6xl px-6 pb-20 pt-8">
         <nav className="flex items-center gap-2 text-xs text-muted-foreground">
-          <span>Directorio</span>
+          <a
+            className="transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            href="/directorios"
+          >
+            Directorio
+          </a>
           <ChevronRightIcon />
           <span className="text-primary">Refugios y casas de adopción</span>
         </nav>
@@ -198,10 +203,10 @@ export default function RefugiosPage() {
                 <option>Más recientes</option>
               </select>
             </label>
-            <button className="mt-6 h-10 rounded-md border border-border px-4 text-xs font-medium text-primary">
+            <button className="mt-6 h-10 rounded-md border border-border px-4 text-xs font-medium text-primary transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background">
               Limpiar
             </button>
-            <button className="mt-6 h-10 rounded-md bg-primary px-4 text-xs font-medium text-primary-foreground">
+            <button className="mt-6 h-10 rounded-md bg-primary px-4 text-xs font-medium text-primary-foreground transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background">
               Buscar
             </button>
           </div>
@@ -256,7 +261,7 @@ export default function RefugiosPage() {
                   ))}
                 </div>
                 <a
-                  className="rounded-md bg-primary px-3 py-2 text-[11px] font-medium text-primary-foreground"
+                  className="rounded-md bg-primary px-3 py-2 text-[11px] font-medium text-primary-foreground transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                   href="#"
                 >
                   Ver detalles
@@ -267,18 +272,22 @@ export default function RefugiosPage() {
         </section>
 
         <div className="mt-8 flex items-center justify-center gap-2 text-sm text-muted-foreground">
-          <button className="px-3 py-2">Previous</button>
+          <button className="rounded-md px-3 py-2 transition-colors hover:bg-accent hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background">
+            Previous
+          </button>
           {[1, 2, 3, 4, 5, 6].map((page) => (
             <button
               key={page}
-              className={`h-10 w-10 rounded-md border border-border ${
+              className={`h-10 w-10 rounded-md border border-border transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
                 page === 1 ? "bg-white" : "border-transparent"
               }`}
             >
               {page}
             </button>
           ))}
-          <button className="px-3 py-2">Next</button>
+          <button className="rounded-md px-3 py-2 transition-colors hover:bg-accent hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background">
+            Next
+          </button>
         </div>
 
         <section className="mt-10 rounded-lg bg-muted px-6 py-6">
@@ -292,7 +301,7 @@ export default function RefugiosPage() {
                 entidades para el directorio.
               </p>
             </div>
-            <button className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground">
+            <button className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background">
               Sugerir refugio
             </button>
           </div>

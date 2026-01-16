@@ -35,7 +35,7 @@ const directorySections = [
 function CheckItem({ text }: { text: string }) {
   return (
     <li className="flex items-center gap-2 text-sm text-muted-foreground">
-      <span className="flex h-4 w-4 items-center justify-center rounded-full bg-green-600 text-white">
+      <span className="flex h-4 w-4 items-center justify-center rounded-full bg-success text-white">
         <svg
           aria-hidden="true"
           className="h-3 w-3"
@@ -97,7 +97,7 @@ export default function DirectoriosPage() {
                 </ul>
               </div>
               <a
-                className="mt-6 rounded-md bg-primary px-4 py-2 text-center text-sm font-medium text-primary-foreground"
+                className="mt-6 rounded-md bg-primary px-4 py-2 text-center text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                 href={section.href}
               >
                 Ver directorio
@@ -115,7 +115,7 @@ export default function DirectoriosPage() {
             vulnerabilidad. Si conoces alguna institución que no aparece en
             nuestros directorios, puedes recomendarla para que sea incluida.
           </p>
-          <button className="mt-6 rounded-md bg-muted px-4 py-2 text-sm font-medium text-primary">
+          <button className="mt-6 rounded-md bg-muted px-4 py-2 text-sm font-medium text-primary transition-colors hover:bg-secondary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background">
             Recomendar institución
           </button>
         </section>
