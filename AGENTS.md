@@ -30,6 +30,7 @@
 
 ## Commit & Pull Request Guidelines
 - Keep commit messages short and imperative (e.g., "Initial docs").
+- Include a brief commit body with 2-4 bullet points explaining what changed and why.
 - Use Conventional Commits (e.g., "feat(api): add backoffice reports endpoints").
 - PRs should include: a brief description, linked issue (if any), and screenshots for UI changes.
 - Keep PRs focused; avoid mixing unrelated changes.
