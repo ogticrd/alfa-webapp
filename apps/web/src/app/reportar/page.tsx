@@ -1,26 +1,21 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-
-const imgLogoText = "https://www.figma.com/api/mcp/asset/8b4c7833-352e-4032-ac4a-a7619d0fb8b7";
-const imgLogoMark = "https://www.figma.com/api/mcp/asset/05cf672d-06d6-4f16-9e03-d4f7bcef731a";
-const imgFooterMark = "https://www.figma.com/api/mcp/asset/d1cb6bc0-ed6e-4cd4-a36b-27422e84f27d";
-const imgFacebook = "https://www.figma.com/api/mcp/asset/9574c8ca-8063-465b-93ec-1a914b49c833";
-const imgTwitter = "https://www.figma.com/api/mcp/asset/a18e8c23-f4e0-4c16-954b-745a9c7cad43";
-const imgInstagram = "https://www.figma.com/api/mcp/asset/a2918e6b-5b2a-4556-bb10-19f0aafd2ac7";
-const imgIconBase = "https://www.figma.com/api/mcp/asset/c6af7e1e-2b6e-4134-97e4-fbd3316d4c74";
-const imgIconSearch = "https://www.figma.com/api/mcp/asset/b21e2898-8374-4e90-ac50-dc5322e6bbf6";
-const imgIconDog = "https://www.figma.com/api/mcp/asset/43856ddd-1295-4d52-a57d-923aaa66eb11";
-const imgIconAlert = "https://www.figma.com/api/mcp/asset/4fcc69ee-a32f-4dc7-bb6a-4766986cf8ae";
-const imgIconTruck = "https://www.figma.com/api/mcp/asset/b3dfdc30-0d02-4fa5-b7bc-f2d56b7e0904";
-const imgIconHome = "https://www.figma.com/api/mcp/asset/eb880acd-a4d6-4e38-b81f-4c3796d48830";
-const imgIconPlus = "https://www.figma.com/api/mcp/asset/9df70644-c08b-49ae-9938-917f2bb13d08";
-const imgUploadCloud = "https://www.figma.com/api/mcp/asset/6393be56-7294-4f92-9f4c-b2b547b31777";
-const imgMap = "https://www.figma.com/api/mcp/asset/26bf4a10-eacf-4d5e-a823-7f62b1de20e3";
-const imgCheck = "https://www.figma.com/api/mcp/asset/cd8a208a-bc9b-4706-9e11-9ce2803b7723";
-const imgChevron = "https://www.figma.com/api/mcp/asset/137fa0c3-63eb-4713-904f-e21cc10fae67";
-const imgCopy = "https://www.figma.com/api/mcp/asset/00bdee7c-2df0-4cf9-9b54-8bc7fbe0c9a6";
-const imgManWithDog = "https://www.figma.com/api/mcp/asset/ea870b75-56e4-4fcd-9818-524b2fbb36f7";
+import SiteFooter from "../../components/site-footer";
+import SiteHeader from "../../components/site-header";
+const imgIconBase = "/assets/figma/asset-c6af7e1e-2b6e-4134-97e4-fbd3316d4c74.svg";
+const imgIconSearch = "/assets/figma/asset-b21e2898-8374-4e90-ac50-dc5322e6bbf6.svg";
+const imgIconDog = "/assets/figma/asset-43856ddd-1295-4d52-a57d-923aaa66eb11.svg";
+const imgIconAlert = "/assets/figma/asset-4fcc69ee-a32f-4dc7-bb6a-4766986cf8ae.svg";
+const imgIconTruck = "/assets/figma/asset-b3dfdc30-0d02-4fa5-b7bc-f2d56b7e0904.svg";
+const imgIconHome = "/assets/figma/asset-eb880acd-a4d6-4e38-b81f-4c3796d48830.svg";
+const imgIconPlus = "/assets/figma/asset-9df70644-c08b-49ae-9938-917f2bb13d08.svg";
+const imgUploadCloud = "/assets/figma/asset-6393be56-7294-4f92-9f4c-b2b547b31777.svg";
+const imgMap = "/assets/figma/asset-26bf4a10-eacf-4d5e-a823-7f62b1de20e3.png";
+const imgCheck = "/assets/figma/asset-cd8a208a-bc9b-4706-9e11-9ce2803b7723.svg";
+const imgChevron = "/assets/figma/asset-137fa0c3-63eb-4713-904f-e21cc10fae67.svg";
+const imgCopy = "/assets/figma/asset-00bdee7c-2df0-4cf9-9b54-8bc7fbe0c9a6.svg";
+const imgManWithDog = "/assets/figma/asset-ea870b75-56e4-4fcd-9818-524b2fbb36f7.svg";
 
 const steps = ["Tipo", "Detalles", "Ubicacion", "Contacto", "Resumen"];
 
@@ -82,94 +77,6 @@ const summaryItems = [
   { label: "Estado:", value: "Recibido" },
 ];
 
-function Header() {
-  return (
-    <header className="border-b border-border/40 bg-white">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-        <div className="flex items-center gap-3">
-          <img alt="ALFA" className="h-9 w-9" src={imgLogoMark} />
-          <img alt="Portal ALFA" className="h-6" src={imgLogoText} />
-        </div>
-        <nav className="hidden items-center gap-8 text-sm font-medium text-primary md:flex">
-          <a href="/#inicio">Inicio</a>
-          <a href="/#directorios">Directorios</a>
-          <a href="/#faq">Preguntas frecuentes</a>
-          <a href="/#privacidad">Privacidad</a>
-        </nav>
-        <a
-          className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
-          href="/reportar"
-        >
-          Reportar Incidencia
-        </a>
-      </div>
-    </header>
-  );
-}
-
-function Footer() {
-  return (
-    <footer className="bg-muted py-14" id="faq">
-      <div className="mx-auto grid max-w-6xl gap-10 px-6 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
-        <div className="space-y-4">
-          <div className="flex items-center gap-3">
-            <img alt="Portal ALFA" className="h-7 w-7" src={imgFooterMark} />
-            <span className="text-lg font-semibold text-primary">Portal ALFA</span>
-          </div>
-          <p className="text-xs text-muted-foreground">
-            Plataforma digital para reportar incidencias y coordinar apoyo
-            mediante una red de instituciones y ciudadanos comprometidos con el
-            bienestar animal.
-          </p>
-          <div className="flex items-center gap-3">
-            <a className="h-6 w-6" href="#">
-              <img alt="Facebook" className="h-full w-full" src={imgFacebook} />
-            </a>
-            <a className="h-6 w-6" href="#">
-              <img alt="Twitter" className="h-full w-full" src={imgTwitter} />
-            </a>
-            <a className="h-6 w-6" href="#">
-              <img alt="Instagram" className="h-full w-full" src={imgInstagram} />
-            </a>
-          </div>
-        </div>
-        <div className="space-y-3 text-xs text-muted-foreground">
-          <p className="text-sm font-semibold text-sidebar-foreground">
-            Enlaces principales
-          </p>
-          <p>Inicio</p>
-          <p>Reportar incidencia</p>
-          <p>Directorios</p>
-          <p>Preguntas frecuentes</p>
-        </div>
-        <div className="space-y-3 text-xs text-muted-foreground">
-          <p className="text-sm font-semibold text-sidebar-foreground">
-            Directorios
-          </p>
-          <p>Albergues</p>
-          <p>Clinicas veterinarias</p>
-          <p>Refugios y casas de adopcion</p>
-        </div>
-        <div className="space-y-3 text-xs text-muted-foreground">
-          <p className="text-sm font-semibold text-sidebar-foreground" id="privacidad">
-            Legal
-          </p>
-          <p>Politica de privacidad</p>
-          <p>Terminos y condiciones</p>
-          <p className="pt-4 text-sm font-semibold text-sidebar-foreground">
-            Contacto
-          </p>
-          <p>contacto@portalalfa.org</p>
-          <p>+34 91 123 45 67</p>
-        </div>
-      </div>
-      <div className="mx-auto mt-10 flex max-w-6xl flex-col gap-2 px-6 text-xs text-muted-foreground md:flex-row md:items-center md:justify-between">
-        <p>© 2023 Portal ALFA. Todos los derechos reservados.</p>
-        <p>Desarrollado por Fundacion LASO</p>
-      </div>
-    </footer>
-  );
-}
 
 function Stepper({ currentStep }: { currentStep: number }) {
   return (
@@ -330,7 +237,7 @@ export default function ReportWizard() {
 
   return (
     <div className="bg-background text-foreground">
-      <Header />
+      <SiteHeader />
       <main className="pb-24">
         <section className="mx-auto max-w-6xl px-6 py-10">
           {currentStep > 1 && <Badge selectedType={selectedType} />}
@@ -714,7 +621,7 @@ export default function ReportWizard() {
           </section>
         )}
       </main>
-      <Footer />
+      <SiteFooter />
       <ActionBar currentStep={currentStep} onBack={handleBack} onNext={handleNext} />
     </div>
   );
