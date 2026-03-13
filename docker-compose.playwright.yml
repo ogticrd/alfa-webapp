@@ -1,0 +1,9 @@
+services:
+  web-e2e:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile.playwright
+    environment:
+      CI: "1"
+    command: ["npm", "run", "test:e2e", "-w", "apps/web"]
+    shm_size: "1gb"

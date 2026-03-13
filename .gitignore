@@ -6,3 +6,5 @@ dist
 .next
 coverage
 .DS_Store
+playwright-report
+test-results

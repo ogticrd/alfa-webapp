@@ -73,5 +73,10 @@ E2E en Docker:
 docker compose -f docker-compose.test.yml up --build --abort-on-container-exit
 ```
 
+E2E UI (Playwright) en Docker:
+```bash
+docker compose -f docker-compose.playwright.yml up --build --abort-on-container-exit
+```
+
 ## Estado del proyecto
 Ver `docs/STATUS.md` para tareas completas y pendientes.
