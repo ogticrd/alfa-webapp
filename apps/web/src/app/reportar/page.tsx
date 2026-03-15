@@ -13,7 +13,6 @@ const imgIconPlus = "/assets/figma/asset-9df70644-c08b-49ae-9938-917f2bb13d08.sv
 const imgUploadCloud = "/assets/figma/asset-6393be56-7294-4f92-9f4c-b2b547b31777.svg";
 const imgMap = "/assets/figma/asset-26bf4a10-eacf-4d5e-a823-7f62b1de20e3.png";
 const imgCheck = "/assets/figma/asset-cd8a208a-bc9b-4706-9e11-9ce2803b7723.svg";
-const imgChevron = "/assets/figma/asset-137fa0c3-63eb-4713-904f-e21cc10fae67.svg";
 const imgCopy = "/assets/figma/asset-00bdee7c-2df0-4cf9-9b54-8bc7fbe0c9a6.svg";
 const imgManWithDog = "/assets/figma/asset-ea870b75-56e4-4fcd-9818-524b2fbb36f7.svg";
 
@@ -501,8 +500,8 @@ export default function ReportWizard() {
                 />
               </label>
               <p className="mt-2 text-xs italic text-muted-foreground">
-                Ejemplo: "Frente al supermercado Mercadona" o "En la esquina con
-                la calle Reforma".
+                Ejemplo: &quot;Frente al supermercado Mercadona&quot; o
+                &quot;En la esquina con la calle Reforma&quot;.
               </p>
             </div>
           </section>

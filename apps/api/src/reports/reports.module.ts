@@ -1,17 +1,28 @@
 import { Module } from '@nestjs/common';
+import { AdminModule } from '../admin/admin.module';
+import { AuditModule } from '../audit/audit.module';
+import { NotificationsModule } from '../notifications/notifications.module';
 import { ReportsController } from './reports.controller';
 import { AdminReportsController } from './admin-reports.controller';
-import { ReportsService } from './reports.service';
-import { REPORTS_REPOSITORY } from './reports.repository';
-import { PrismaReportsRepository } from './prisma-reports.repository';
+import { AdminAuditController } from './admin-audit.controller';
 import { StorageModule } from '../storage/storage.module';
+import { PublicReportsService } from './public-reports.service';
+import { AdminReportsService } from './admin-reports.service';
+import { ReportStateService } from './report-state.service';
+import { RateLimitService } from '../shared/rate-limit.service';
 
 @Module({
-  imports: [StorageModule],
-  controllers: [ReportsController, AdminReportsController],
+  imports: [StorageModule, AuditModule, NotificationsModule, AdminModule],
+  controllers: [
+    ReportsController,
+    AdminReportsController,
+    AdminAuditController,
+  ],
   providers: [
-    ReportsService,
-    { provide: REPORTS_REPOSITORY, useClass: PrismaReportsRepository },
+    PublicReportsService,
+    AdminReportsService,
+    ReportStateService,
+    RateLimitService,
   ],
 })
 export class ReportsModule {}
