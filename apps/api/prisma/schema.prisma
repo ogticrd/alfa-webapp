@@ -34,6 +34,23 @@ enum PublicState {
   hidden
 }
 
+enum WorkflowStage {
+  new
+  review
+  validated
+  assigned
+  in_progress
+  resolved
+  discarded
+}
+
+enum CasePriority {
+  low
+  medium
+  high
+  urgent
+}
+
 enum EvidenceType {
   photo
   video
@@ -41,6 +58,40 @@ enum EvidenceType {
 
 enum StorageProvider {
   s3
+}
+
+enum NotificationChannel {
+  email
+  whatsapp
+}
+
+enum NotificationEvent {
+  confirmation
+  state_change
+}
+
+enum NotificationStatus {
+  pending
+  sent
+  failed
+}
+
+enum EvidenceReviewStatus {
+  pending
+  approved
+  flagged
+  rejected
+  hidden
+}
+
+enum CommunicationDirection {
+  outbound
+}
+
+enum CommunicationStatus {
+  draft
+  sent
+  failed
 }
 
 model Report {
@@ -59,12 +110,30 @@ model Report {
   approvalState     ApprovalState    @default(pending)
   operationalState  OperationalState @default(in_progress)
   publicState       PublicState      @default(received)
+  workflowStage     WorkflowStage    @default(new)
+  priority          CasePriority     @default(medium)
+  slaDueAt          DateTime?
+  currentAreaId     String?
+  currentOwnerId    String?
+  lastActivityAt    DateTime         @default(now())
   internalSubreason String?
+  resolutionSummary String?
+  discardReason     String?
   evidence          Evidence[]
+  notifications     Notification[]
+  auditLogs         AuditLog[]
+  assignments       CaseAssignment[]
+  internalNotes     CaseInternalNote[]
+  communications    CaseCommunication[]
+  currentArea       AdminArea?       @relation("ReportCurrentArea", fields: [currentAreaId], references: [id], onDelete: SetNull)
+  currentOwner      AdminUser?       @relation("ReportCurrentOwner", fields: [currentOwnerId], references: [id], onDelete: SetNull)
 
   @@index([approvalState, operationalState])
   @@index([type])
   @@index([createdAt])
+  @@index([workflowStage, priority])
+  @@index([currentAreaId, currentOwnerId])
+  @@index([slaDueAt])
 }
 
 model Evidence {
@@ -78,6 +147,239 @@ model Evidence {
   sizeBytes        Int
   createdAt        DateTime        @default(now())
   report           Report          @relation(fields: [reportId], references: [id], onDelete: Cascade)
+  review           EvidenceReview?
 
   @@index([reportId])
+}
+
+model Notification {
+  id           String             @id @default(uuid())
+  reportId     String
+  channel      NotificationChannel
+  destination  String
+  event        NotificationEvent
+  status       NotificationStatus @default(pending)
+  payload      Json
+  errorMsg     String?
+  attemptCount Int                @default(0)
+  lastAttemptAt DateTime?
+  createdAt    DateTime           @default(now())
+  updatedAt    DateTime           @updatedAt
+  report       Report             @relation(fields: [reportId], references: [id], onDelete: Cascade)
+
+  @@index([reportId, status])
+}
+
+model AuditLog {
+  id           String   @id @default(uuid())
+  actor        String?
+  reportId     String?
+  resourceType String?
+  resourceId   String?
+  action       String
+  payload      Json
+  createdAt    DateTime @default(now())
+  report       Report?  @relation(fields: [reportId], references: [id], onDelete: Cascade)
+
+  @@index([reportId, createdAt])
+  @@index([resourceType, resourceId, createdAt])
+}
+
+model AdminUser {
+  id                   String                @id @default(cuid())
+  name                 String
+  email                String                @unique
+  title                String?
+  isActive             Boolean               @default(true)
+  createdAt            DateTime              @default(now())
+  updatedAt            DateTime              @updatedAt
+  roles                AdminUserRole[]
+  currentOwnedReports  Report[]              @relation("ReportCurrentOwner")
+  ownedAssignments     CaseAssignment[]      @relation("AssignmentOwner")
+  actorAssignments     CaseAssignment[]      @relation("AssignmentActor")
+  notes                CaseInternalNote[]    @relation("NoteAuthor")
+  evidenceReviews      EvidenceReview[]      @relation("EvidenceReviewer")
+  communications       CaseCommunication[]   @relation("CommunicationActor")
+  createdTemplates     CommunicationTemplate[] @relation("TemplateCreator")
+  updatedContent       SiteContent[]         @relation("ContentEditor")
+  updatedSettings      AdminSetting[]        @relation("SettingEditor")
+}
+
+model AdminRole {
+  id          String          @id @default(cuid())
+  name        String          @unique
+  description String?
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+  members     AdminUserRole[]
+}
+
+model AdminUserRole {
+  userId      String
+  roleId      String
+  assignedAt  DateTime        @default(now())
+  user        AdminUser       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role        AdminRole       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+
+  @@id([userId, roleId])
+  @@index([roleId])
+}
+
+model AdminArea {
+  id            String            @id @default(cuid())
+  name          String
+  slug          String            @unique
+  description   String?
+  color         String?
+  isActive      Boolean           @default(true)
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
+  currentReports Report[]         @relation("ReportCurrentArea")
+  assignments   CaseAssignment[]  @relation("AssignmentArea")
+
+  @@unique([name])
+}
+
+model CaseAssignment {
+  id         String      @id @default(cuid())
+  reportId   String
+  areaId     String?
+  ownerId    String?
+  actorId    String
+  note       String?
+  createdAt  DateTime    @default(now())
+  report     Report      @relation(fields: [reportId], references: [id], onDelete: Cascade)
+  area       AdminArea?  @relation("AssignmentArea", fields: [areaId], references: [id], onDelete: SetNull)
+  owner      AdminUser?  @relation("AssignmentOwner", fields: [ownerId], references: [id], onDelete: SetNull)
+  actor      AdminUser   @relation("AssignmentActor", fields: [actorId], references: [id])
+
+  @@index([reportId, createdAt])
+  @@index([areaId, ownerId])
+}
+
+model CaseInternalNote {
+  id         String      @id @default(cuid())
+  reportId   String
+  authorId   String
+  body       String
+  createdAt  DateTime    @default(now())
+  report     Report      @relation(fields: [reportId], references: [id], onDelete: Cascade)
+  author     AdminUser   @relation("NoteAuthor", fields: [authorId], references: [id])
+
+  @@index([reportId, createdAt])
+}
+
+model EvidenceReview {
+  id          String                @id @default(cuid())
+  evidenceId  String                @unique
+  status      EvidenceReviewStatus  @default(pending)
+  comment     String?
+  reviewerId  String?
+  sortOrder   Int                   @default(0)
+  reviewedAt  DateTime?
+  createdAt   DateTime              @default(now())
+  updatedAt   DateTime              @updatedAt
+  evidence    Evidence              @relation(fields: [evidenceId], references: [id], onDelete: Cascade)
+  reviewer    AdminUser?            @relation("EvidenceReviewer", fields: [reviewerId], references: [id], onDelete: SetNull)
+
+  @@index([status, reviewedAt])
+}
+
+model CaseCommunication {
+  id           String                  @id @default(cuid())
+  reportId     String
+  channel      NotificationChannel
+  direction    CommunicationDirection  @default(outbound)
+  status       CommunicationStatus     @default(draft)
+  templateId   String?
+  actorId      String?
+  destination  String
+  subject      String?
+  body         String
+  deliveryError String?
+  sentAt       DateTime?
+  createdAt    DateTime                @default(now())
+  updatedAt    DateTime                @updatedAt
+  report       Report                  @relation(fields: [reportId], references: [id], onDelete: Cascade)
+  template     CommunicationTemplate?  @relation(fields: [templateId], references: [id], onDelete: SetNull)
+  actor        AdminUser?              @relation("CommunicationActor", fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([reportId, createdAt])
+  @@index([channel, status])
+}
+
+model CommunicationTemplate {
+  id          String                @id @default(cuid())
+  name        String                @unique
+  channel     NotificationChannel
+  subject     String?
+  body        String
+  isActive    Boolean               @default(true)
+  createdById String?
+  createdAt   DateTime              @default(now())
+  updatedAt   DateTime              @updatedAt
+  createdBy   AdminUser?            @relation("TemplateCreator", fields: [createdById], references: [id], onDelete: SetNull)
+  communications CaseCommunication[]
+}
+
+model SiteContent {
+  id          String      @id @default(cuid())
+  key         String      @unique
+  title       String
+  description String?
+  payload     Json
+  updatedById String?
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+  updatedBy   AdminUser?  @relation("ContentEditor", fields: [updatedById], references: [id], onDelete: SetNull)
+}
+
+model DirectoryCategory {
+  id          String          @id @default(cuid())
+  slug        String          @unique
+  name        String
+  description String
+  image       String?
+  payload     Json?
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+  entries     DirectoryEntry[]
+
+  @@unique([name])
+}
+
+model DirectoryEntry {
+  id           String            @id @default(cuid())
+  categoryId   String
+  name         String
+  description  String
+  statusLabel  String?
+  region       String?
+  address      String
+  phone        String?
+  hours        String?
+  services     Json
+  animals      Json?
+  image        String?
+  website      String?
+  isFeatured   Boolean           @default(false)
+  isActive     Boolean           @default(true)
+  createdAt    DateTime          @default(now())
+  updatedAt    DateTime          @updatedAt
+  category     DirectoryCategory @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@unique([categoryId, name])
+  @@index([categoryId, isActive])
+  @@index([region])
+}
+
+model AdminSetting {
+  id          String      @id @default(cuid())
+  key         String      @unique
+  label       String
+  value       Json
+  updatedById String?
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+  updatedBy   AdminUser?  @relation("SettingEditor", fields: [updatedById], references: [id], onDelete: SetNull)
 }

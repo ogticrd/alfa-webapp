@@ -1,11 +1,18 @@
 import { Injectable, InternalServerErrorException } from '@nestjs/common';
-import { GetObjectCommand, PutObjectCommand, S3Client } from '@aws-sdk/client-s3';
+import {
+  GetObjectCommand,
+  PutObjectCommand,
+  S3Client,
+} from '@aws-sdk/client-s3';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
+import { mkdir, writeFile } from 'fs/promises';
+import { dirname, join } from 'path';
 
 @Injectable()
 export class StorageService {
   private readonly client?: S3Client;
   private readonly bucket?: string;
+  private readonly localStorageDir?: string;
 
   constructor() {
     const endpoint = process.env.S3_ENDPOINT;
@@ -25,12 +32,24 @@ export class StorageService {
           secretAccessKey: secretKey,
         },
       });
+      return;
     }
+
+    this.localStorageDir =
+      process.env.LOCAL_STORAGE_DIR || join(process.cwd(), '.storage');
   }
 
   async uploadObject(key: string, body: Buffer, contentType: string) {
     if (!this.client || !this.bucket) {
-      throw new InternalServerErrorException('S3 storage is not configured');
+      if (!this.localStorageDir) {
+        throw new InternalServerErrorException('Storage is not configured');
+      }
+
+      const targetPath = join(this.localStorageDir, key);
+      await mkdir(dirname(targetPath), { recursive: true });
+      await writeFile(targetPath, body);
+      await writeFile(`${targetPath}.meta`, contentType);
+      return;
     }
 
     try {
@@ -42,14 +61,15 @@ export class StorageService {
           ContentType: contentType,
         }),
       );
-    } catch (error) {
+    } catch {
       throw new InternalServerErrorException('Failed to store evidence');
     }
   }
 
   async getSignedUrl(key: string) {
     if (!this.client || !this.bucket) {
-      throw new InternalServerErrorException('S3 storage is not configured');
+      const baseUrl = process.env.API_BASE_URL || 'http://localhost:3001';
+      return `${baseUrl}/api/v1/internal/storage/${encodeURIComponent(key)}`;
     }
 
     try {
@@ -61,7 +81,7 @@ export class StorageService {
         }),
         { expiresIn: 60 * 10 },
       );
-    } catch (error) {
+    } catch {
       throw new InternalServerErrorException('Failed to create evidence URL');
     }
   }
