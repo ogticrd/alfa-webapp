@@ -1,0 +1,36 @@
+Component descriptions: The following components have usage descriptions or documentation links defined in Figma. These descriptions provide important context about the intended usage, best practices, and any constraints for each component. Follow these guidelines when implementing or using these components.
+
+## Button
+**Node ID:** 135:6817
+
+**Documentation:**
+- [https://ui.shadcn.com/docs/components/button](https://ui.shadcn.com/docs/components/button)
+
+## Type=Dropdown, State=Default, Pressed=False
+**Node ID:** 135:4620
+
+Used in the Side and Top navigation menus.
+
+## Navigation Menu Base / Item
+**Node ID:** 135:4619
+
+**Documentation:**
+- [https://ui.shadcn.com/docs/components/data-table](https://ui.shadcn.com/docs/components/data-table)
+
+## Carousel
+**Node ID:** 159:6535
+
+**Documentation:**
+- [https://ui.shadcn.com/docs/components/carousel](https://ui.shadcn.com/docs/components/carousel)
+
+## Lucide Icons / arrow-left
+**Node ID:** 159:6397
+
+**Documentation:**
+- [https://lucide.dev/icons/](https://lucide.dev/icons/)
+
+## Lucide Icons / arrow-right
+**Node ID:** 159:6409
+
+**Documentation:**
+- [https://lucide.dev/icons/](https://lucide.dev/icons/)

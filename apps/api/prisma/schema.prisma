@@ -1,0 +1,269 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─── Enums ──────────────────────────────────────────────────────────────
+
+enum ReportType {
+  ANIMAL_PERDIDO
+  ANIMAL_ENCONTRADO
+  MALTRATO
+  EMERGENCIA
+  SIN_HOGAR
+  OTRO
+}
+
+enum SystemState {
+  RECIBIDO
+  FALLIDO
+}
+
+enum ApprovalState {
+  PENDIENTE
+  APROBADO
+  RECHAZADO
+}
+
+enum CaseState {
+  EN_PROCESO
+  CONCLUIDO
+  NO_CONCLUIDO
+}
+
+enum Offspring {
+  SI
+  NO
+  NO_SE
+}
+
+enum NotificationChannel {
+  EMAIL
+  WHATSAPP
+}
+
+enum NotificationEvent {
+  CONFIRMACION
+  CAMBIO_ESTADO
+  RECHAZO
+}
+
+enum NotificationStatus {
+  PENDIENTE
+  ENVIADA
+  FALLIDA
+}
+
+enum DirectoryCategory {
+  ALBERGUE
+  CLINICA
+  REFUGIO_ADOPCION
+}
+
+enum CorrectionStatus {
+  PENDIENTE
+  RESUELTA
+}
+
+// ─── Reportes ───────────────────────────────────────────────────────────
+
+model Report {
+  id       String @id @default(uuid())
+  publicId String @unique // INC-XXXXXXXX
+
+  type         ReportType
+  description  String
+  species      String?
+  breed        String?
+  color        String?
+  size         String?
+  tagId        String?
+  hasOffspring Offspring  @default(NO_SE)
+  incidentAt   DateTime   @default(now())
+
+  // Ubicación exacta: PII operativa, solo backoffice (BR-01)
+  lat        Float
+  lng        Float
+  address    String
+  city       String?
+  province   String?
+  postalCode String?
+  reference  String?
+  // Zona general derivada: único dato de ubicación publicable
+  zone       String
+
+  systemState SystemState   @default(RECIBIDO)
+  approval    ApprovalState @default(PENDIENTE)
+  caseState   CaseState?
+  rejectReason String?
+
+  contact       ReportContact?
+  evidence      EvidenceFile[]
+  notifications NotificationLog[]
+  transitions   StatusTransition[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([approval, caseState])
+  @@index([type, createdAt])
+}
+
+// PII estricta: nunca sale por endpoints públicos
+model ReportContact {
+  id                 String    @id @default(uuid())
+  reportId           String    @unique
+  report             Report    @relation(fields: [reportId], references: [id], onDelete: Cascade)
+  wantsNotifications Boolean   @default(false)
+  cedula             String?
+  fullName           String?
+  email              String?
+  phone              String?
+  consentAccepted    Boolean   @default(false)
+  consentAt          DateTime?
+}
+
+model EvidenceFile {
+  id          String   @id @default(uuid())
+  reportId    String
+  report      Report   @relation(fields: [reportId], references: [id], onDelete: Cascade)
+  filename    String
+  mimeType    String
+  sizeBytes   Int
+  storagePath String
+  createdAt   DateTime @default(now())
+}
+
+model NotificationLog {
+  id        String              @id @default(uuid())
+  reportId  String
+  report    Report              @relation(fields: [reportId], references: [id], onDelete: Cascade)
+  channel   NotificationChannel
+  event     NotificationEvent
+  recipient String
+  subject   String
+  body      String
+  status    NotificationStatus  @default(PENDIENTE)
+  attempts  Int                 @default(0)
+  lastError String?
+  createdAt DateTime            @default(now())
+  updatedAt DateTime            @updatedAt
+
+  @@index([reportId])
+  @@index([status])
+}
+
+model StatusTransition {
+  id        String   @id @default(uuid())
+  reportId  String
+  report    Report   @relation(fields: [reportId], references: [id], onDelete: Cascade)
+  field     String // SYSTEM | APPROVAL | CASE_STATE
+  fromValue String?
+  toValue   String
+  actorId   String? // null = sistema
+  createdAt DateTime @default(now())
+
+  @@index([reportId])
+}
+
+// ─── Administración ─────────────────────────────────────────────────────
+
+model AdminUser {
+  id           String     @id @default(uuid())
+  email        String     @unique
+  passwordHash String
+  name         String
+  active       Boolean    @default(true)
+  createdAt    DateTime   @default(now())
+  auditLogs    AuditLog[]
+}
+
+model AuditLog {
+  id         String     @id @default(uuid())
+  actorId    String
+  actor      AdminUser  @relation(fields: [actorId], references: [id])
+  actorEmail String
+  action     String
+  reportId   String?
+  detail     Json?
+  createdAt  DateTime   @default(now())
+
+  @@index([reportId])
+  @@index([createdAt])
+}
+
+// ─── Directorios ────────────────────────────────────────────────────────
+
+model DirectoryEntry {
+  id          String               @id @default(uuid())
+  category    DirectoryCategory
+  name        String
+  description String?
+  phone       String?
+  whatsapp    String?
+  email       String?
+  website     String?
+  address     String?
+  zone        String?
+  // Coordenadas para el mini-mapa de la ficha (diseño 229:3801)
+  lat         Float?
+  lng         Float?
+  hours       String?
+  // Horario estructurado por día: { "lunes": {"open":"09:00","close":"20:00"} | null, ... }
+  schedule    Json?
+  // Etiquetas/especialidades mostradas como badges (ej: "Urgencias 24h", "Cirugía")
+  tags        String[]             @default([])
+  notes       String?
+  active      Boolean              @default(true)
+  createdAt   DateTime             @default(now())
+  updatedAt   DateTime             @updatedAt
+  corrections DirectoryCorrection[]
+  photos      DirectoryPhoto[]
+
+  @@index([category, active])
+}
+
+model DirectoryPhoto {
+  id          String         @id @default(uuid())
+  entryId     String
+  entry       DirectoryEntry @relation(fields: [entryId], references: [id], onDelete: Cascade)
+  filename    String
+  mimeType    String
+  storagePath String
+  sortOrder   Int            @default(0)
+  createdAt   DateTime       @default(now())
+}
+
+// Preguntas enviadas desde la página de FAQ ("¿No encontraste respuesta?")
+model ContactMessage {
+  id        String           @id @default(uuid())
+  email     String
+  message   String
+  status    CorrectionStatus @default(PENDIENTE)
+  createdAt DateTime         @default(now())
+}
+
+// Recomendaciones ciudadanas de instituciones para los directorios
+model InstitutionSuggestion {
+  id        String           @id @default(uuid())
+  name      String
+  category  String?
+  contact   String?
+  message   String?
+  status    CorrectionStatus @default(PENDIENTE)
+  createdAt DateTime         @default(now())
+}
+
+model DirectoryCorrection {
+  id           String           @id @default(uuid())
+  entryId      String
+  entry        DirectoryEntry   @relation(fields: [entryId], references: [id], onDelete: Cascade)
+  message      String
+  contactEmail String?
+  status       CorrectionStatus @default(PENDIENTE)
+  createdAt    DateTime         @default(now())
+}

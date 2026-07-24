@@ -1,0 +1,106 @@
+@import 'tailwindcss';
+
+/*
+ * Sistema visual ALFA Backoffice (design/VISUAL-SPEC.md).
+ * Tema claro único — sin bloque prefers-color-scheme (UX-AUDIT P0-1).
+ * Todos los pares de color verificados WCAG AA.
+ */
+@theme {
+  /* ---- Fuentes (variables inyectadas por next/font) ---- */
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jbmono), ui-monospace, 'SF Mono', monospace;
+
+  /* ---- Lienzo y superficies ---- */
+  --color-app: #f6f1e7;
+  --color-surface: #ffffff;
+  --color-surface-soft: #faf7f2;
+  --color-surface-zebra: #fbf9f4;
+
+  /* ---- Sidebar (marca) ---- */
+  --color-sidebar: #332017;
+  --color-sidebar-active: #4c2b0a;
+  --color-sidebar-ink: #f4ede0;
+  --color-sidebar-muted: #d3bfa6;
+  --color-sidebar-accent: #e0b083;
+
+  /* ---- Texto ---- */
+  --color-ink: #2b1a10;
+  --color-ink-soft: #5f402f;
+  --color-ink-muted: #7a5c43;
+  --color-ink-disabled: #a89880;
+
+  /* ---- Bordes ---- */
+  --color-border: #e8dfcc;
+  --color-border-strong: #9a7947;
+  --color-ring: #a9743d;
+
+  /* ---- Marca / acciones ---- */
+  --color-primary: #4c2b0a;
+  --color-primary-hover: #3a2008;
+  --color-primary-foreground: #faf7f2;
+  --color-secondary: #f4ede0;
+  --color-link: #84491a;
+
+  /* ---- Semánticos: sólido / soft / ink / border ---- */
+  --color-warning: #975a08;
+  --color-warning-soft: #faf0d6;
+  --color-warning-ink: #7c4a03;
+  --color-warning-border: #dcb765;
+
+  --color-success: #187339;
+  --color-success-soft: #e2f0e2;
+  --color-success-ink: #166534;
+  --color-success-border: #9ecfa8;
+
+  --color-danger: #b42318;
+  --color-danger-soft: #fbe9e5;
+  --color-danger-ink: #9f1d1d;
+  --color-danger-border: #efb0a5;
+
+  --color-info: #21598f;
+  --color-info-soft: #e3edf7;
+  --color-info-ink: #1e5488;
+  --color-info-border: #a8c4e0;
+
+  --color-neutral-soft: #eeebe4;
+  --color-neutral-ink: #57534e;
+  --color-neutral-border: #cfc9bd;
+
+  /* ---- Radios de marca ---- */
+  --radius-lg: 0.5rem;
+  --radius-md: 0.375rem;
+
+  /* ---- Sombra cálida ---- */
+  --shadow-card: 0 1px 2px rgb(51 32 23 / 0.06), 0 1px 3px rgb(51 32 23 / 0.08);
+}
+
+@layer base {
+  body {
+    @apply bg-app font-body text-ink antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-sans;
+  }
+  /* Foco visible global (UX-AUDIT P2-14) */
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+  /*
+   * Bloqueo de scroll con un modal abierto (components/confirm-dialog.tsx).
+   * showModal() inertiza el documento pero NO impide el scroll con la rueda
+   * (verificado: la página seguía desplazándose 500px tras el wheel).
+   * `:modal` en vez de `dialog[open]`: este último también casa con los
+   * diálogos no modales. `scrollbar-gutter` evita el salto horizontal al
+   * desaparecer la barra en plataformas con scrollbar clásica.
+   */
+  html {
+    scrollbar-gutter: stable;
+  }
+  html:has(dialog:modal) {
+    overflow: hidden;
+  }
+}

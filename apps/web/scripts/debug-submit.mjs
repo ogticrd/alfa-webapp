@@ -1,0 +1,21 @@
+import { chromium } from "playwright";
+const browser = await chromium.launch();
+const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+page.on("console", (m) => m.type() === "error" && console.log("CONSOLE:", m.text()));
+page.on("requestfailed", (r) => console.log("REQFAIL:", r.url(), r.failure()?.errorText));
+page.on("response", (r) => r.url().includes("/reports") && console.log("RESP:", r.status(), r.url()));
+
+await page.goto("http://localhost:3002/reportar", { waitUntil: "load" });
+await page.getByRole("button", { name: /Animal Perdido/ }).click();
+await page.getByRole("button", { name: "Continuar" }).click();
+await page.getByPlaceholder("Describe con detalle lo que ocurrió...").fill("Prueba de contenedores: perro perdido en sector prueba con collar azul.");
+await page.getByRole("button", { name: "Continuar" }).click();
+await page.waitForTimeout(2500);
+await page.getByLabel("Dirección").fill("Calle Prueba 1");
+await page.getByRole("button", { name: "Continuar" }).click();
+await page.getByRole("button", { name: "Enviar Reporte" }).click();
+await page.waitForTimeout(5000);
+const err = await page.locator("p.text-destructive, .text-destructive").allTextContents();
+console.log("UI errors:", err);
+console.log("Success visible:", await page.locator("text=Reporte recibido").count());
+await browser.close();

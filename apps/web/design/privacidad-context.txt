@@ -1,0 +1,930 @@
+const imgGroup = "https://www.figma.com/api/mcp/asset/599f2caf-d031-4bd5-a7e6-6a3769f6428d";
+const imgVector = "https://www.figma.com/api/mcp/asset/2c164908-1f42-411b-9eb9-677d16052df6";
+const imgVector1 = "https://www.figma.com/api/mcp/asset/542ae7e5-848b-4c72-ae6d-e9e6f7766cd7";
+const imgVector2 = "https://www.figma.com/api/mcp/asset/e51584f8-6049-48c3-adf2-466a154861b0";
+const imgEllipse10 = "https://www.figma.com/api/mcp/asset/43e2ddb5-a95c-434b-9a27-ba9a773be069";
+const imgGroup1 = "https://www.figma.com/api/mcp/asset/63a1094f-3ff8-4ea4-b0e7-908caa039569";
+const imgGroup2 = "https://www.figma.com/api/mcp/asset/27ede9dc-2473-464b-a304-f2e43e3130ee";
+const imgLine = "https://www.figma.com/api/mcp/asset/71a4ecc4-5692-460b-83df-d28ca7f1ab3a";
+const imgVector3 = "https://www.figma.com/api/mcp/asset/a2f19ff4-7522-4d9d-9901-1ae0a8854f17";
+const imgVector4 = "https://www.figma.com/api/mcp/asset/f7bc5e6b-96c1-4cba-bb49-a211d60b3413";
+const imgVector5 = "https://www.figma.com/api/mcp/asset/95f3c777-d0ef-436d-a507-745387026e0a";
+const imgVector6 = "https://www.figma.com/api/mcp/asset/40372082-acaf-4ef4-9b45-801f80f7a21d";
+const imgVector7 = "https://www.figma.com/api/mcp/asset/8ace8eaa-d3c4-43a0-9388-52ce214d8822";
+const imgVector8 = "https://www.figma.com/api/mcp/asset/9d05a97d-7807-4b6d-9355-dda968401b90";
+const imgFrame6086 = "https://www.figma.com/api/mcp/asset/79449166-1d46-49a5-9e56-d5023b8ea8a5";
+const imgVector9 = "https://www.figma.com/api/mcp/asset/0ae7310d-706b-4346-a28c-ff2c0b1fe9ea";
+const imgVector10 = "https://www.figma.com/api/mcp/asset/dd973a39-6b59-4c45-a370-72d9f4e43e6f";
+const imgVector11 = "https://www.figma.com/api/mcp/asset/7ec8a14e-c092-4b25-915d-846a02a97318";
+const imgVector12 = "https://www.figma.com/api/mcp/asset/745bd626-d0d8-47dd-a496-7899709e3e22";
+const imgVector13 = "https://www.figma.com/api/mcp/asset/c0ef5bca-d30f-4537-89bc-dce8744e4bb0";
+const imgVector14 = "https://www.figma.com/api/mcp/asset/7d127027-cac9-4a62-a790-968b28883907";
+
+function Group14({ className }: { className?: string }) {
+  return (
+    <div className={className || "h-[361px] relative w-[1440px]"} data-node-id="29:356">
+      <div className="absolute bg-white inset-[78.95%_0_0_0]" data-node-id="29:261" />
+      <div className="absolute bg-[var(--muted,#f4ede0)] inset-[0_0_21.05%_0]" data-node-id="24:100" />
+      <div className="absolute content-stretch flex flex-col gap-[20px] inset-[12.05%_77.71%_39.75%_3.4%] items-start" data-node-id="24:164">
+        <div className="grid-cols-[max-content] grid-rows-[max-content] inline-grid leading-[0] place-items-start relative shrink-0" data-node-id="24:163">
+          <p className="[word-break:break-word] col-1 font-['Poppins:SemiBold'] leading-[normal] ml-[36px] mt-0 not-italic relative row-1 text-[20px] text-[color:var(--primary,#4c2b0a)] whitespace-nowrap" data-node-id="24:117">
+            Portal ALFA
+          </p>
+          <div className="col-1 grid-cols-[max-content] grid-rows-[max-content] inline-grid ml-0 mt-[3px] place-items-start relative row-1" data-node-id="24:102" data-name="Group">
+            <div className="col-1 grid-cols-[max-content] grid-rows-[max-content] inline-grid ml-0 mt-0 place-items-start relative row-1" data-node-id="24:103">
+              <div className="col-1 h-[25px] ml-0 mt-0 relative row-1 w-[25.627px]" data-node-id="24:109" data-name="Group">
+                <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgGroup} />
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="[word-break:break-word] flex flex-col font-[family-name:var(--font-family\/font-sans,'Poppins:Regular')] justify-center leading-[0] min-w-full not-italic relative shrink-0 text-[12px] text-[color:var(--muted-foreground,#bc8953)] w-[min-content]" data-node-id="24:118">
+          <p className="leading-[20px]">Plataforma digital para reportar incidencias y coordinar apoyo mediante una red de instituciones y ciudadanos comprometidos con el bienestar animal.</p>
+        </div>
+        <div className="content-stretch flex items-center relative shrink-0" data-node-id="24:162">
+          <div className="content-stretch flex gap-[11px] items-center relative shrink-0" data-node-id="280:3770">
+            <div className="overflow-clip relative shrink-0 size-[24px]" data-node-id="280:3771" data-name="facebook">
+              <div className="absolute bottom-[8.33%] left-[29.17%] right-1/4 top-[8.33%]" data-node-id="I280:3771;119:2733" data-name="Vector">
+                <div className="absolute inset-[-5%_-9.09%]">
+                  <img alt="" className="block max-w-none size-full" src={imgVector} />
+                </div>
+              </div>
+            </div>
+            <div className="overflow-clip relative shrink-0 size-[24px]" data-node-id="280:3772" data-name="twitter">
+              <div className="absolute inset-[16.63%_8.33%_12.5%_8.33%]" data-node-id="I280:3772;119:2730" data-name="Vector">
+                <div className="absolute inset-[-5.88%_-5%_-5.91%_-5%]">
+                  <img alt="" className="block max-w-none size-full" src={imgVector1} />
+                </div>
+              </div>
+            </div>
+            <div className="overflow-clip relative shrink-0 size-[24px]" data-node-id="280:3773" data-name="instagram">
+              <div className="absolute inset-[8.33%]" data-node-id="I280:3773;975:8615" data-name="Vector">
+                <div className="absolute inset-[-5%]">
+                  <img alt="" className="block max-w-none size-full" src={imgVector2} />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className="absolute content-stretch flex flex-col gap-[12px] inset-[13.3%_50.69%_49.03%_30.49%] items-start" data-node-id="24:161">
+        <div className="content-stretch flex flex-col gap-[var(--gap\/gap-1\,5,6px)] items-start px-[var(--padding\/p-6,24px)] relative shrink-0 w-full" data-node-id="24:147" data-name="Card Base / Header">
+          <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="24:148">
+            <div className="grid-cols-[max-content] grid-rows-[max-content] inline-grid leading-[0] place-items-start relative shrink-0" data-node-id="24:144">
+              <div className="col-1 content-stretch flex items-center ml-0 mt-0 relative row-1 w-[191px]" data-node-id="24:145">
+                <p className="[word-break:break-word] font-[family-name:var(--font-family\/font-sans,'Poppins:Bold')] leading-[var(--leading-5,20px)] not-italic relative shrink-0 text-[12px] text-[color:var(--sidebar-foreground,#915e3d)] whitespace-nowrap" data-node-id="24:146">
+                  Enlaces principales
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="content-stretch flex flex-col gap-[var(--gap\/gap-1\,5,6px)] items-start px-[var(--padding\/p-6,24px)] relative shrink-0 w-full" data-node-id="24:123" data-name="Card Base / Header">
+          <div className="content-stretch flex flex-col gap-[8px] items-start leading-[0] relative shrink-0 w-full" data-node-id="24:124">
+            <div className="grid-cols-[max-content] grid-rows-[max-content] inline-grid place-items-start relative shrink-0" data-node-id="24:125">
+              <div className="col-1 content-stretch flex items-center ml-0 mt-0 relative row-1 w-[191px]" data-node-id="24:126">
+                <p className="[word-break:break-word] font-[family-name:var(--font-family\/font-sans,'Poppins:Regular')] leading-[var(--leading-5,20px)] not-italic relative shrink-0 text-[12px] text-[color:var(--muted-foreground,#bc8953)] whitespace-nowrap" data-node-id="24:128">
+                  Inicio
+                </p>
+              </div>
+            </div>
+            <div className="grid-cols-[max-content] grid-rows-[max-content] inline-grid place-items-start relative shrink-0" data-node-id="24:129">
+              <div className="col-1 content-stretch flex items-center ml-0 mt-0 relative row-1 w-[191px]" data-node-id="24:130">
+                <p className="[word-break:break-word] font-[family-name:var(--font-family\/font-sans,'Poppins:Regular')] leading-[var(--leading-5,20px)] not-italic relative shrink-0 text-[12px] text-[color:var(--muted-foreground,#bc8953)] whitespace-nowrap" data-node-id="24:132">
+                  Reportar incidencia
+                </p>
+              </div>
+            </div>
+            <div className="grid-cols-[max-content] grid-rows-[max-content] inline-grid place-items-start relative shrink-0" data-node-id="24:133">
+              <div className="col-1 content-stretch flex items-center ml-0 mt-0 relative row-1 w-[191px]" data-node-id="24:134">
+                <p className="[word-break:break-word] font-[family-name:var(--font-family\/font-sans,'Poppins:Regular')] leading-[var(--leading-5,20px)] not-italic relative shrink-0 text-[12px] text-[color:var(--muted-foreground,#bc8953)] whitespace-nowrap" data-node-id="24:136">
+                  Directorios
+                </p>
+              </div>
+            </div>
+            <div className="grid-cols-[max-content] grid-rows-[max-content] inline-grid place-items-start relative shrink-0" data-node-id="24:141">
+              <div className="col-1 content-stretch flex items-center ml-0 mt-0 relative row-1 w-[191px]" data-node-id="24:142">
+                <p className="[word-break:break-word] font-[family-name:var(--font-family\/font-sans,'Poppins:Regular')] leading-[var(--leading-5,20px)] not-italic relative shrink-0 text-[12px] text-[color:var(--muted-foreground,#bc8953)] whitespace-nowrap" data-node-id="24:143">
+                  Preguntas frecuentes
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className="absolute contents inset-[85.32%_75.21%_9.14%_3.47%]" data-node-id="24:224">
+        <div className="absolute content-stretch flex inset-[85.32%_75.21%_9.14%_3.47%] items-center" data-node-id="24:225">
+          <p className="[word-break:break-word] font-[family-name:var(--font-family\/font-sans,'Poppins:Regular')] leading-[var(--leading-5,20px)] not-italic relative shrink-0 text-[12px] text-[color:var(--muted-foreground,#bc8953)] whitespace-nowrap" data-node-id="24:226">
+            © 2023 Portal ALFA. Todos los derechos reservados.
+          </p>
+        </div>
+      </div>
+      <div className="absolute contents inset-[85.32%_3.47%_9.14%_82.57%]" data-node-id="24:227">
+        <div className="absolute content-stretch flex inset-[85.32%_3.47%_9.14%_82.57%] items-center" data-node-id="24:228">
+          <p className="[word-break:break-word] font-[family-name:var(--font-family\/font-sans,'Poppins:Regular')] leading-[var(--leading-5,20px)] not-italic relative shrink-0 text-[12px] text-[color:var(--muted-foreground,#bc8953)] whitespace-nowrap" data-node-id="24:229">
+            Desarrollado por Fundación LASO
+          </p>
+        </div>
+      </div>
+      <div className="absolute content-stretch flex flex-col gap-[12px] inset-[13.3%_31.88%_54.57%_49.31%] items-start" data-node-id="24:165">
+        <div className="content-stretch flex flex-col gap-[var(--gap\/gap-1\,5,6px)] items-start px-[var(--padding\/p-6,24px)] relative shrink-0 w-full" data-node-id="24:166" data-name="Card Base / Header">
+          <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="24:167">
+            <div className="grid-cols-[max-content] grid-rows-[max-content] inline-grid leading-[0] place-items-start relative shrink-0" data-node-id="24:168">
+              <div className="col-1 content-stretch flex items-center ml-0 mt-0 relative row-1 w-[191px]" data-node-id="24:169">
+                <p className="[word-break:break-word] font-[family-name:var(--font-family\/font-sans,'Poppins:Bold')] leading-[var(--leading-5,20px)] not-italic relative shrink-0 text-[12px] text-[color:var(--sidebar-foreground,#915e3d)] whitespace-nowrap" data-node-id="24:170">
+                  Directorios
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="content-stretch flex flex-col gap-[var(--gap\/gap-1\,5,6px)] items-start px-[var(--padding\/p-6,24px)] relative shrink-0 w-full" data-node-id="24:171" data-name="Card Base / Header">
+          <div className="content-stretch flex flex-col gap-[8px] items-start leading-[0] relative shrink-0 w-full" data-node-id="24:172">
+            <div className="grid-cols-[max-content] grid-rows-[max-content] inline-grid place-items-start relative shrink-0" data-node-id="24:173">
+              <div className="col-1 content-stretch flex items-center ml-0 mt-0 relative row-1 w-[191px]" data-node-id="24:174">
+                <p className="[word-break:break-word] font-[family-name:var(--font-family\/font-sans,'Poppins:Regular')] leading-[var(--leading-5,20px)] not-italic relative shrink-0 text-[12px] text-[color:var(--muted-foreground,#bc8953)] whitespace-nowrap" data-node-id="24:175">
+                  Albergues
+                </p>
+              </div>
+            </div>
+            <div className="grid-cols-[max-content] grid-rows-[max-content] inline-grid place-items-start relative shrink-0" data-node-id="24:176">
+              <div className="col-1 content-stretch flex items-center ml-0 mt-0 relative row-1 w-[191px]" data-node-id="24:177">
+                <p className="[word-break:break-word] font-[family-name:var(--font-family\/font-sans,'Poppins:Regular')] leading-[var(--leading-5,20px)] not-italic relative shrink-0 text-[12px] text-[color:var(--muted-foreground,#bc8953)] whitespace-nowrap" data-node-id="24:178">
+                  Clínicas veterinarias
+                </p>
+              </div>
+            </div>
+            <div className="grid-cols-[max-content] grid-rows-[max-content] inline-grid place-items-start relative shrink-0" data-node-id="24:179">
+              <div className="col-1 content-stretch flex items-center ml-0 mt-0 relative row-1 w-[191px]" data-node-id="24:180">
+                <p className="[word-break:break-word] font-[family-name:var(--font-family\/font-sans,'Poppins:Regular')] leading-[var(--leading-5,20px)] not-italic relative shrink-0 text-[12px] text-[color:var(--muted-foreground,#bc8953)] whitespace-nowrap" data-node-id="24:181">
+                  Refugios y casas de adopción
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className="absolute content-stretch flex flex-col gap-[12px] inset-[13.3%_13.06%_41.27%_68.13%] items-start" data-node-id="24:185">
+        <div className="content-stretch flex flex-col gap-[var(--gap\/gap-1\,5,6px)] items-start px-[var(--padding\/p-6,24px)] relative shrink-0 w-full" data-node-id="24:186" data-name="Card Base / Header">
+          <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="24:187">
+            <div className="grid-cols-[max-content] grid-rows-[max-content] inline-grid leading-[0] place-items-start relative shrink-0" data-node-id="24:188">
+              <div className="col-1 content-stretch flex items-center ml-0 mt-0 relative row-1 w-[191px]" data-node-id="24:189">
+                <p className="[word-break:break-word] font-[family-name:var(--font-family\/font-sans,'Poppins:Bold')] leading-[var(--leading-5,20px)] not-italic relative shrink-0 text-[12px] text-[color:var(--sidebar-foreground,#915e3d)] whitespace-nowrap" data-node-id="24:190">
+                  Legal
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="content-stretch flex flex-col gap-[var(--gap\/gap-1\,5,6px)] items-start px-[var(--padding\/p-6,24px)] relative shrink-0 w-full" data-node-id="24:191" data-name="Card Base / Header">
+          <div className="content-stretch flex flex-col gap-[8px] items-start leading-[0] relative shrink-0 w-full" data-node-id="24:192">
+            <div className="grid-cols-[max-content] grid-rows-[max-content] inline-grid place-items-start relative shrink-0" data-node-id="24:193">
+              <div className="col-1 content-stretch flex items-center ml-0 mt-0 relative row-1 w-[191px]" data-node-id="24:194">
+                <p className="[word-break:break-word] font-[family-name:var(--font-family\/font-sans,'Poppins:Regular')] leading-[var(--leading-5,20px)] not-italic relative shrink-0 text-[12px] text-[color:var(--muted-foreground,#bc8953)] whitespace-nowrap" data-node-id="24:195">
+                  Política de privacidad
+                </p>
+              </div>
+            </div>
+            <div className="grid-cols-[max-content] grid-rows-[max-content] inline-grid place-items-start relative shrink-0" data-node-id="24:196">
+              <div className="col-1 content-stretch flex items-center ml-0 mt-0 relative row-1 w-[191px]" data-node-id="24:197">
+                <p className="[word-break:break-word] font-[family-name:var(--font-family\/font-sans,'Poppins:Regular')] leading-[var(--leading-5,20px)] not-italic relative shrink-0 text-[12px] text-[color:var(--muted-foreground,#bc8953)] whitespace-nowrap" data-node-id="24:198">
+                  Términos y condiciones
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="content-stretch flex flex-col gap-[var(--gap\/gap-1\,5,6px)] items-start px-[var(--padding\/p-6,24px)] relative shrink-0 w-full" data-node-id="24:205" data-name="Card Base / Header">
+          <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="24:206">
+            <div className="grid-cols-[max-content] grid-rows-[max-content] inline-grid leading-[0] place-items-start relative shrink-0" data-node-id="24:207">
+              <div className="col-1 content-stretch flex items-center ml-0 mt-0 relative row-1 w-[191px]" data-node-id="24:208">
+                <p className="[word-break:break-word] font-[family-name:var(--font-family\/font-sans,'Poppins:Bold')] leading-[var(--leading-5,20px)] not-italic relative shrink-0 text-[12px] text-[color:var(--sidebar-foreground,#915e3d)] whitespace-nowrap" data-node-id="24:209">
+                  Contacto
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="content-stretch flex flex-col gap-[var(--gap\/gap-1\,5,6px)] items-start px-[var(--padding\/p-6,24px)] relative shrink-0 w-full" data-node-id="24:213" data-name="Card Base / Header">
+          <div className="content-stretch flex flex-col items-start leading-[0] relative shrink-0 w-full" data-node-id="24:214">
+            <div className="grid-cols-[max-content] grid-rows-[max-content] inline-grid place-items-start relative shrink-0" data-node-id="24:215">
+              <div className="col-1 content-stretch flex items-center ml-0 mt-0 relative row-1 w-[191px]" data-node-id="24:216">
+                <p className="[word-break:break-word] font-[family-name:var(--font-family\/font-sans,'Poppins:Regular')] leading-[var(--leading-5,20px)] not-italic relative shrink-0 text-[12px] text-[color:var(--muted-foreground,#bc8953)] whitespace-nowrap" data-node-id="24:217">
+                  contacto@portalalfa.org
+                </p>
+              </div>
+            </div>
+            <div className="grid-cols-[max-content] grid-rows-[max-content] inline-grid place-items-start relative shrink-0" data-node-id="24:218">
+              <div className="col-1 content-stretch flex items-center ml-0 mt-0 relative row-1 w-[191px]" data-node-id="24:219">
+                <p className="[word-break:break-word] font-[family-name:var(--font-family\/font-sans,'Poppins:Regular')] leading-[var(--leading-5,20px)] not-italic relative shrink-0 text-[12px] text-[color:var(--muted-foreground,#bc8953)] whitespace-nowrap" data-node-id="24:220">
+                  +34 91 123 45 67
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default function Component01PoliticaDePrivacidadYTerminosDeUso() {
+  return (
+    <div className="bg-[var(--background,white)] border border-[var(--background,white)] border-solid relative size-full" data-node-id="238:3468" data-name="01 - Política de privacidad y términos de uso">
+      <div className="-translate-x-1/2 absolute bg-white border-[var(--muted,#f4ede0)] border-b border-solid content-stretch flex gap-[224px] h-[70px] items-center left-1/2 top-[-1px] w-[1440px]" data-node-id="238:3471" data-name="Header">
+        <div className="border-[var(--muted,#f4ede0)] border-r border-solid content-stretch flex h-full items-center justify-center relative shrink-0 w-[257px]" data-node-id="I238:3471;2:2844" data-name="Logo">
+          <div className="grid-cols-[max-content] grid-rows-[max-content] inline-grid leading-[0] place-items-start relative shrink-0" data-node-id="I238:3471;2:2845" data-name="Group">
+            <div className="col-1 grid-cols-[max-content] grid-rows-[max-content] inline-grid ml-0 mt-0 place-items-start relative row-1" data-node-id="I238:3471;2:2846">
+              <div className="col-1 h-[23.986px] ml-[47.96px] mt-[8.99px] relative row-1 w-[109.041px]" data-node-id="I238:3471;2:2847" data-name="Group">
+                <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgGroup1} />
+              </div>
+              <div className="col-1 h-[38.217px] ml-0 mt-0 relative row-1 w-[39.176px]" data-node-id="I238:3471;2:2852" data-name="Group">
+                <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgGroup2} />
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="content-stretch flex gap-[var(--gap-1,4px)] items-start p-[var(--p-0,0px)] relative shrink-0" data-node-id="I238:3471;2:2859" data-name="Navigation Menu">
+          <button className="content-stretch cursor-pointer flex gap-[var(--gap-0,0px)] items-center min-h-[40px] px-[var(--padding\/p-4,16px)] py-[var(--padding\/p-2,8px)] relative rounded-[var(--calc(var(--radius)-2px),6px)] shrink-0" data-node-id="I238:3471;2:2859;13:716" data-name="Item 01">
+            <div className="content-stretch flex gap-[var(--gap-0,0px)] items-center px-[var(--padding\/p-1,4px)] py-[var(--p-0,0px)] relative shrink-0" data-node-id="I238:3471;2:2859;13:716;759:7716" data-name="Container">
+              <p className="[word-break:break-word] font-[family-name:var(--font-family\/font-sans,'Poppins:Medium')] leading-[var(--leading-5,20px)] not-italic relative shrink-0 text-[color:var(--primary,#4c2b0a)] text-[length:var(--text-sm,14px)] text-left whitespace-nowrap" data-node-id="I238:3471;2:2859;13:716;13:521">
+                Inicio
+              </p>
+            </div>
+          </button>
+          <button className="content-stretch cursor-pointer flex gap-[var(--gap-0,0px)] items-center min-h-[40px] px-[var(--padding\/p-4,16px)] py-[var(--padding\/p-2,8px)] relative rounded-[var(--calc(var(--radius)-2px),6px)] shrink-0" data-node-id="I238:3471;2:2859;13:722" data-name="Item 02">
+            <div className="content-stretch flex gap-[var(--gap-0,0px)] items-center px-[var(--padding\/p-1,4px)] py-[var(--p-0,0px)] relative shrink-0" data-node-id="I238:3471;2:2859;13:722;759:7716" data-name="Container">
+              <p className="[word-break:break-word] font-[family-name:var(--font-family\/font-sans,'Poppins:Medium')] leading-[var(--leading-5,20px)] not-italic relative shrink-0 text-[color:var(--primary,#4c2b0a)] text-[length:var(--text-sm,14px)] text-left whitespace-nowrap" data-node-id="I238:3471;2:2859;13:722;13:521">
+                Directorios
+              </p>
+            </div>
+          </button>
+          <div className="bg-[var(--muted,#f4ede0)] content-stretch flex gap-[var(--gap-0,0px)] items-center min-h-[40px] px-[var(--padding\/p-4,16px)] py-[var(--padding\/p-2,8px)] relative rounded-[var(--calc(var(--radius)-2px),6px)] shrink-0" data-node-id="I238:3471;2:2859;13:728" data-name="Item 03">
+            <div className="content-stretch flex gap-[var(--gap-0,0px)] items-center px-[var(--padding\/p-1,4px)] py-[var(--p-0,0px)] relative shrink-0" data-node-id="I238:3471;2:2859;13:728;759:7753" data-name="Container">
+              <p className="[word-break:break-word] font-[family-name:var(--font-family\/font-sans,'Poppins:Medium')] leading-[var(--leading-5,20px)] not-italic relative shrink-0 text-[color:var(--primary,#4c2b0a)] text-[length:var(--text-sm,14px)] whitespace-nowrap" data-node-id="I238:3471;2:2859;13:728;13:530">
+                Preguntas frecuentes
+              </p>
+            </div>
+          </div>
+          <button className="content-stretch cursor-pointer flex gap-[var(--gap-0,0px)] items-center min-h-[40px] px-[var(--padding\/p-4,16px)] py-[var(--padding\/p-2,8px)] relative rounded-[var(--calc(var(--radius)-2px),6px)] shrink-0" data-node-id="I238:3471;2:2859;2775:40493" data-name="Item 04">
+            <div className="content-stretch flex gap-[var(--gap-0,0px)] items-center px-[var(--padding\/p-1,4px)] py-[var(--p-0,0px)] relative shrink-0" data-node-id="I238:3471;2:2859;2775:40493;759:7716" data-name="Container">
+              <p className="[word-break:break-word] font-[family-name:var(--font-family\/font-sans,'Poppins:Medium')] leading-[var(--leading-5,20px)] not-italic relative shrink-0 text-[color:var(--primary,#4c2b0a)] text-[length:var(--text-sm,14px)] text-left whitespace-nowrap" data-node-id="I238:3471;2:2859;2775:40493;13:521">
+                Privacidad
+              </p>
+            </div>
+          </button>
+        </div>
+        <div className="bg-[var(--primary,#4c2b0a)] content-stretch flex gap-[var(--gap-1,4px)] items-center justify-center min-w-[80px] overflow-clip px-[var(--padding\/p-3,12px)] py-[var(--padding\/p-2,8px)] relative rounded-[var(--rounded-md,6px)] shrink-0" data-node-id="I238:3471;2:2860" data-name="Button">
+          <div className="content-stretch flex gap-[var(--spacing\/0,0px)] items-start px-[var(--spacing\/1,4px)] py-[var(--spacing\/0,0px)] relative shrink-0" data-node-id="I238:3471;2:2860;2718:8245" data-name="Wrap">
+            <p className="[word-break:break-word] font-[family-name:var(--font-family\/font-sans,'Poppins:Medium')] leading-[var(--leading-6,24px)] not-italic relative shrink-0 text-[color:var(--primary-foreground,#faf7f2)] text-[length:var(--text-sm,14px)] whitespace-nowrap" data-node-id="I238:3471;2:2860;2718:8246">
+              Reportar Incidencia
+            </p>
+          </div>
+        </div>
+      </div>
+      <Group14 className="-translate-x-1/2 absolute bottom-[-1px] h-[361px] left-1/2 w-[1440px]" />
+      <div className="[word-break:break-word] absolute content-stretch flex flex-col gap-[var(--gap-2,8px)] items-start leading-[0] left-[49px] max-w-[640px] not-italic top-[144px] w-[640px]" data-node-id="238:3473" data-name="Container">
+        <div className="flex flex-col font-[family-name:var(--font-family\/font-sans,'Poppins:Bold')] justify-center min-w-full relative shrink-0 text-[30px] text-[color:var(--primary,#4c2b0a)] tracking-[-0.75px] w-[min-content]" data-node-id="238:3474">
+          <p className="leading-[var(--leading-10,40px)]">Política de privacidad y términos de uso</p>
+        </div>
+        <div className="flex flex-col font-[family-name:var(--font-family\/font-sans,'Poppins:Regular')] justify-center relative shrink-0 text-[color:var(--muted-foreground,#bc8953)] text-[length:var(--text-base,16px)] whitespace-nowrap" data-node-id="238:3475">
+          <p className="leading-[var(--leading-6,24px)]">Última actualización: 15 de octubre de 2023</p>
+        </div>
+      </div>
+      <div className="absolute content-stretch flex flex-col gap-[var(--gap-0,0px)] items-start left-[49px] px-[var(--p-0,0px)] py-[var(--gap-0,0px)] top-[237px] w-[1340px]" data-node-id="238:3498" data-name="Separator">
+        <div className="h-0 relative shrink-0 w-full" data-node-id="I238:3498;1:158" data-name="Line">
+          <div className="absolute inset-[-1px_0_0_0]">
+            <img alt="" className="block max-w-none size-full" src={imgLine} />
+          </div>
+        </div>
+      </div>
+      <div className="absolute content-center flex flex-wrap gap-[var(--gap-2,4px_8px)] items-center left-[43px] top-[95px]" data-node-id="238:3499" data-name="Breadcrumb">
+        <div className="content-stretch flex gap-[var(--gap-0,0px)] items-center justify-center p-[var(--p-0,0px)] relative shrink-0" data-node-id="I238:3499;2730:13730" data-name="Breadcrumb Home">
+          <p className="[word-break:break-word] font-[family-name:var(--font-family\/font-sans,'Poppins:Regular')] leading-[var(--leading-5,20px)] not-italic relative shrink-0 text-[color:var(--muted-foreground,#bc8953)] text-[length:var(--text-sm,14px)] whitespace-nowrap" data-node-id="I238:3499;2730:13730;2730:13707">
+            Inicio
+          </p>
+        </div>
+        <div className="overflow-clip relative shrink-0 size-[16px]" data-node-id="I238:3499;2730:13685" data-name="Lucide Icons / chevron-right">
+          <div className="absolute bottom-1/4 left-[37.5%] right-[37.5%] top-1/4" data-node-id="I238:3499;2730:13685;2706:13799" data-name="Vector">
+            <div className="absolute inset-[-6.25%_-12.5%]">
+              <img alt="" className="block max-w-none size-full" src={imgVector3} />
+            </div>
+          </div>
+        </div>
+        <div className="content-stretch flex gap-[var(--gap-0,0px)] items-center justify-center p-[var(--p-0,0px)] relative shrink-0" data-node-id="I238:3499;2730:13724" data-name="Breadcrumb Active">
+          <p className="[word-break:break-word] font-[family-name:var(--font-family\/font-sans,'Poppins:Regular')] leading-[var(--leading-5,20px)] not-italic relative shrink-0 text-[color:var(--foreground,#4c2b0a)] text-[length:var(--text-sm,14px)] whitespace-nowrap" data-node-id="I238:3499;2730:13724;2730:13708">
+            Privacidad
+          </p>
+        </div>
+      </div>
+      <div className="absolute content-stretch flex flex-col gap-[34px] items-center left-[calc(14.29%+37.57px)] top-[292px] w-[952px]" data-node-id="239:4526">
+        <div className="[word-break:break-word] content-stretch flex flex-col gap-[6px] items-start leading-[0] not-italic relative shrink-0 text-[color:var(--foreground,#4c2b0a)] w-full" data-node-id="238:4059" data-name="Container">
+          <div className="flex flex-col font-[family-name:var(--font-family\/font-sans,'Poppins:Bold')] h-[30px] justify-center relative shrink-0 text-[20px] tracking-[-0.75px] w-full" data-node-id="238:4060">
+            <p className="leading-[var(--leading-10,40px)]">1. Información que recopilamos</p>
+          </div>
+          <div className="flex flex-col font-[family-name:var(--font-family\/font-sans,'Poppins:Regular')] justify-center relative shrink-0 text-[length:var(--text-base,16px)] w-full" data-node-id="238:4061">
+            <p className="leading-[var(--leading-6,24px)]">En Portal ALFA, nos comprometemos a proteger su privacidad y a ser transparentes sobre cómo utilizamos sus datos. Recopilamos la siguiente información:</p>
+          </div>
+        </div>
+        <div className="content-stretch flex flex-col gap-[13px] items-start relative shrink-0 w-full" data-node-id="239:4077">
+          <div className="content-stretch flex flex-col items-start relative shrink-0" data-node-id="239:4071">
+            <div className="content-stretch flex flex-col h-[31px] items-start justify-center relative shrink-0 w-[951px]" data-node-id="239:4064" data-name="Container">
+              <div className="[word-break:break-word] flex flex-col font-[family-name:var(--font-family\/font-sans,'Poppins:Bold')] h-[36px] justify-center leading-[0] not-italic relative shrink-0 text-[color:var(--muted-foreground,#bc8953)] text-[length:var(--text-base,16px)] w-full" data-node-id="239:4066">
+                <p className="leading-[var(--leading-6,24px)]">Información personal:</p>
+              </div>
+            </div>
+            <div className="content-stretch flex flex-col h-[66px] items-start justify-center relative shrink-0 w-[951px]" data-node-id="239:4069" data-name="Container">
+              <div className="[word-break:break-word] flex flex-col font-[family-name:var(--font-family\/font-sans,'Poppins:Regular')] h-[58px] justify-center leading-[0] not-italic relative shrink-0 text-[color:var(--foreground,#4c2b0a)] text-[length:var(--text-base,16px)] w-full" data-node-id="239:4070">
+                <p className="leading-[var(--leading-6,24px)]">Nombre, dirección de correo electrónico y número de teléfono cuando reporta una incidencia o se registra en nuestra plataforma.</p>
+              </div>
+            </div>
+          </div>
+          <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="239:4072">
+            <div className="content-stretch flex flex-col h-[31px] items-start justify-center relative shrink-0 w-full" data-node-id="239:4073" data-name="Container">
+              <div className="[word-break:break-word] flex flex-col font-[family-name:var(--font-family\/font-sans,'Poppins:Bold')] h-[36px] justify-center leading-[0] not-italic relative shrink-0 text-[color:var(--muted-foreground,#bc8953)] text-[length:var(--text-base,16px)] w-full" data-node-id="239:4074">
+                <p className="leading-[var(--leading-6,24px)]">Datos de ubicación:</p>
+              </div>
+            </div>
+            <div className="content-stretch flex flex-col h-[48px] items-start justify-center relative shrink-0 w-full" data-node-id="239:4075" data-name="Container">
+              <div className="[word-break:break-word] flex flex-col font-[family-name:var(--font-family\/font-sans,'Poppins:Regular')] h-[58px] justify-center leading-[0] not-italic relative shrink-0 text-[color:var(--foreground,#4c2b0a)] text-[length:var(--text-base,16px)] w-full" data-node-id="239:4076">
+                <p className="leading-[var(--leading-6,24px)]">Ubicación geográfica cuando reporta una incidencia para poder localizar correctamente el lugar del suceso.</p>
+              </div>
+            </div>
+          </div>
+          <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="239:4078">
+            <div className="content-stretch flex flex-col h-[31px] items-start justify-center relative shrink-0 w-full" data-node-id="239:4079" data-name="Container">
+              <div className="[word-break:break-word] flex flex-col font-[family-name:var(--font-family\/font-sans,'Poppins:Bold')] h-[36px] justify-center leading-[0] not-italic relative shrink-0 text-[color:var(--muted-foreground,#bc8953)] text-[length:var(--text-base,16px)] w-full" data-node-id="239:4080">
+                <p className="leading-[var(--leading-6,24px)]">Contenido multimedia:</p>
+              </div>
+            </div>
+            <div className="content-stretch flex flex-col h-[48px] items-start justify-center relative shrink-0 w-full" data-node-id="239:4081" data-name="Container">
+              <div className="[word-break:break-word] flex flex-col font-[family-name:var(--font-family\/font-sans,'Poppins:Regular')] h-[58px] justify-center leading-[0] not-italic relative shrink-0 text-[color:var(--foreground,#4c2b0a)] text-[length:var(--text-base,16px)] w-full" data-node-id="239:4082">
+                <p className="leading-[var(--leading-6,24px)]">Fotografías o videos que suba relacionados con las incidencias reportadas.</p>
+              </div>
+            </div>
+          </div>
+          <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="239:4156">
+            <div className="content-stretch flex flex-col h-[31px] items-start justify-center relative shrink-0 w-full" data-node-id="239:4157" data-name="Container">
+              <div className="[word-break:break-word] flex flex-col font-[family-name:var(--font-family\/font-sans,'Poppins:Bold')] h-[36px] justify-center leading-[0] not-italic relative shrink-0 text-[color:var(--muted-foreground,#bc8953)] text-[length:var(--text-base,16px)] w-full" data-node-id="239:4158">
+                <p className="leading-[var(--leading-6,24px)]">Información del dispositivo:</p>
+              </div>
+            </div>
+            <div className="content-stretch flex flex-col h-[48px] items-start justify-center relative shrink-0 w-full" data-node-id="239:4159" data-name="Container">
+              <div className="[word-break:break-word] flex flex-col font-[family-name:var(--font-family\/font-sans,'Poppins:Regular')] h-[58px] justify-center leading-[0] not-italic relative shrink-0 text-[color:var(--foreground,#4c2b0a)] text-[length:var(--text-base,16px)] w-full" data-node-id="239:4160">
+                <p className="leading-[var(--leading-6,24px)]">Tipo de dispositivo, sistema operativo y navegador que utiliza para acceder a nuestros servicios.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="bg-[var(--muted,#f4ede0)] border border-[var(--border,#d8c099)] border-solid h-[108px] relative rounded-[var(--rounded-lg,8px)] shrink-0 w-full" data-node-id="239:4098" data-name="Form / Verification">
+          <div className="absolute content-stretch flex gap-[12px] items-start left-[28px] top-[29px]" data-node-id="239:4104">
+            <div className="content-stretch flex items-center pt-[2px] relative shrink-0" data-node-id="359:3404">
+              <div className="flex items-center justify-center relative shrink-0" data-node-id="359:3401">
+                <div className="flex-none rotate-180">
+                  <div className="overflow-clip relative size-[24px]" data-name="circle-alert">
+                    <div className="absolute inset-[8.33%]" data-node-id="I359:3401;122:3443" data-name="Vector">
+                      <div className="absolute inset-[-5%]">
+                        <img alt="" className="block max-w-none size-full" src={imgVector4} />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="content-stretch flex flex-col items-start relative shrink-0 w-[856px]" data-node-id="239:4099" data-name="Container">
+              <p className="[word-break:break-word] font-[family-name:var(--font-family\/font-sans,'Poppins:Regular')] leading-[var(--leading-6,24px)] not-italic relative shrink-0 text-[color:var(--foreground,#4c2b0a)] text-[length:var(--text-base,16px)] w-full" data-node-id="239:4101">
+                Nunca compartiremos su información personal con terceros sin su consentimiento explícito, excepto cuando sea requerido por ley o para proteger nuestros derechos.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div className="[word-break:break-word] content-stretch flex flex-col gap-[6px] items-start leading-[0] not-italic relative shrink-0 text-[color:var(--foreground,#4c2b0a)] w-full" data-node-id="239:4107" data-name="Container">
+          <div className="flex flex-col font-[family-name:var(--font-family\/font-sans,'Poppins:Bold')] h-[30px] justify-center relative shrink-0 text-[20px] tracking-[-0.75px] w-full" data-node-id="239:4108">
+            <p className="leading-[var(--leading-10,40px)]">2. Finalidad de la recopilación de datos</p>
+          </div>
+          <div className="flex flex-col font-[family-name:var(--font-family\/font-sans,'Poppins:Regular')] justify-center relative shrink-0 text-[length:var(--text-base,16px)] w-full" data-node-id="239:4109">
+            <p className="leading-[var(--leading-6,24px)]">Utilizamos la información recopilada para:</p>
+          </div>
+        </div>
+        <div className="content-stretch flex flex-col h-[209px] items-start relative shrink-0 w-full" data-node-id="239:4110">
+          <div className="content-stretch flex flex-col h-[209px] items-start relative shrink-0 w-full" data-node-id="239:4111">
+            <div className="[word-break:break-word] content-stretch flex flex-col font-[family-name:var(--font-family\/font-sans,'Poppins:Regular')] gap-[6px] h-[209px] items-start justify-center leading-[0] not-italic relative shrink-0 text-[color:var(--foreground,#4c2b0a)] text-[length:var(--text-base,16px)] w-full" data-node-id="239:4114" data-name="Container">
+              <div className="flex flex-col h-[35px] justify-center relative shrink-0 w-full" data-node-id="239:4115">
+                <ul>
+                  <li className="list-disc ms-[24px]">
+                    <span className="leading-[var(--leading-6,24px)]">Gestionar y dar seguimiento a las incidencias reportadas relacionadas con el bienestar animal.</span>
+                  </li>
+                </ul>
+              </div>
+              <div className="flex flex-col h-[35px] justify-center relative shrink-0 w-full" data-node-id="239:4131">
+                <ul>
+                  <li className="list-disc ms-[24px]">
+                    <span className="leading-[var(--leading-6,24px)]">Coordinar respuestas y asistencia entre nuestra red de colaboradores y voluntarios.</span>
+                  </li>
+                </ul>
+              </div>
+              <div className="flex flex-col h-[35px] justify-center relative shrink-0 w-full" data-node-id="239:4143">
+                <ul>
+                  <li className="list-disc ms-[24px]">
+                    <span className="leading-[var(--leading-6,24px)]">Mejorar y personalizar su experiencia en nuestra plataforma.</span>
+                  </li>
+                </ul>
+              </div>
+              <div className="flex flex-col h-[35px] justify-center relative shrink-0 w-full" data-node-id="239:4144">
+                <ul>
+                  <li className="list-disc ms-[24px]">
+                    <span className="leading-[var(--leading-6,24px)]">Enviarle actualizaciones sobre el estado de las incidencias reportadas.</span>
+                  </li>
+                </ul>
+              </div>
+              <div className="flex flex-col h-[35px] justify-center relative shrink-0 w-full" data-node-id="239:4145">
+                <ul>
+                  <li className="list-disc ms-[24px]">
+                    <span className="leading-[var(--leading-6,24px)]">Generar estadísticas anónimas para análisis internos y mejora de nuestros servicios.</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="border border-[var(--border,#d8c099)] border-solid h-[139px] relative rounded-[var(--rounded-lg,8px)] shrink-0 w-full" data-node-id="239:4146" data-name="Form / Verification">
+          <div className="absolute content-stretch flex flex-col h-[31px] items-start left-[27px] top-[23px] w-[894px]" data-node-id="239:4085">
+            <div className="content-stretch flex flex-col h-[31px] items-start justify-center relative shrink-0 w-full" data-node-id="239:4086" data-name="Container">
+              <div className="[word-break:break-word] flex flex-col font-[family-name:var(--font-family\/font-sans,'Poppins:Bold')] h-[36px] justify-center leading-[0] not-italic relative shrink-0 text-[color:var(--muted-foreground,#bc8953)] text-[length:var(--text-base,16px)] w-full" data-node-id="239:4087">
+                <p className="leading-[var(--leading-6,24px)]">Tiempo de conservación de datos</p>
+              </div>
+            </div>
+            <div className="content-stretch flex flex-col h-[54px] items-start justify-center relative shrink-0 w-[894px]" data-node-id="239:4088" data-name="Container">
+              <div className="[word-break:break-word] flex flex-col font-[family-name:var(--font-family\/font-sans,'Poppins:Regular')] h-[58px] justify-center leading-[0] not-italic relative shrink-0 text-[color:var(--foreground,#4c2b0a)] text-[length:var(--text-base,16px)] w-[910px]" data-node-id="239:4089">
+                <p className="leading-[var(--leading-6,24px)]">Conservamos sus datos personales durante el tiempo necesario para cumplir con los fines para los que fueron recopilados, a menos que se requiera o permita un período de retención más largo por ley.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="[word-break:break-word] content-stretch flex flex-col gap-[6px] items-start leading-[0] not-italic relative shrink-0 text-[color:var(--foreground,#4c2b0a)] w-full" data-node-id="239:4161" data-name="Container">
+          <div className="flex flex-col font-[family-name:var(--font-family\/font-sans,'Poppins:Bold')] h-[30px] justify-center relative shrink-0 text-[20px] tracking-[-0.75px] w-full" data-node-id="239:4162">
+            <p className="leading-[var(--leading-10,40px)]">3. Seguridad de sus datos</p>
+          </div>
+          <div className="flex flex-col font-[family-name:var(--font-family\/font-sans,'Poppins:Regular')] justify-center relative shrink-0 text-[length:var(--text-base,16px)] w-full" data-node-id="239:4163">
+            <p className="leading-[var(--leading-6,24px)]">Implementamos medidas de seguridad técnicas y organizativas para proteger sus datos personales contra acceso no autorizado, modificación, divulgación o destrucción:</p>
+          </div>
+        </div>
+        <div className="content-stretch flex flex-col gap-[20px] items-start relative shrink-0 w-full" data-node-id="239:4288">
+          <div className="content-stretch flex gap-[20px] items-center relative shrink-0 w-full" data-node-id="239:4257">
+            <div className="bg-[var(--card,white)] border border-[var(--border,#d8c099)] border-solid content-stretch flex flex-col h-[164px] items-start py-[24px] relative rounded-[var(--rounded-lg,8px)] shrink-0 w-[465px]" data-node-id="239:4226" data-name="Form / Verification">
+              <div className="content-stretch flex flex-col gap-[var(--gap\/gap-1\,5,6px)] h-[100px] items-start justify-center px-[var(--padding\/p-6,24px)] py-[12px] relative shrink-0 w-full" data-node-id="239:4229" data-name="Card Base / Header">
+                <div className="content-stretch flex gap-[8px] items-end relative shrink-0" data-node-id="239:4258">
+                  <div className="overflow-clip relative shrink-0 size-[20px]" data-node-id="359:3418" data-name="lock">
+                    <div className="absolute inset-[8.33%_12.5%]" data-node-id="I359:3418;975:8753" data-name="Vector">
+                      <div className="absolute inset-[-6%_-6.67%]">
+                        <img alt="" className="block max-w-none size-full" src={imgVector5} />
+                      </div>
+                    </div>
+                  </div>
+                  <p className="[word-break:break-word] font-[family-name:var(--font-family\/font-sans,'Poppins:Bold')] leading-[var(--leading-5,20px)] not-italic relative shrink-0 text-[color:var(--secondary-foreground,#5f402f)] text-[length:var(--text-sm,14px)] whitespace-nowrap" data-node-id="239:4234">
+                    Encriptación SSL
+                  </p>
+                </div>
+                <div className="content-stretch flex flex-col items-start relative shrink-0 w-[366px]" data-node-id="239:4259">
+                  <div className="content-stretch flex items-center relative shrink-0 w-full" data-node-id="239:4230">
+                    <div className="content-stretch flex flex-col items-start relative shrink-0 w-[114px]" data-node-id="239:4232">
+                      <p className="[word-break:break-word] font-[family-name:var(--font-family\/font-sans,'Poppins:Regular')] leading-[var(--leading-5,20px)] not-italic relative shrink-0 text-[color:var(--secondary-foreground,#5f402f)] text-[length:var(--text-sm,14px)] w-[366px]" data-node-id="239:4233">
+                        Toda la información transmitida entre su dispositivo y nuestros servidores está protegida mediante encriptación SSL de 256 bits.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="bg-[var(--card,white)] border border-[var(--border,#d8c099)] border-solid content-stretch flex flex-col h-[164px] items-start py-[24px] relative rounded-[var(--rounded-lg,8px)] shrink-0 w-[465px]" data-node-id="239:4260" data-name="Form / Verification">
+              <div className="content-stretch flex flex-col gap-[var(--gap\/gap-1\,5,6px)] h-[100px] items-start justify-center px-[var(--padding\/p-6,24px)] py-[12px] relative shrink-0 w-full" data-node-id="239:4261" data-name="Card Base / Header">
+                <div className="content-stretch flex flex-col gap-[13px] items-start relative shrink-0 w-[366px]" data-node-id="239:4262">
+                  <div className="content-stretch flex gap-[8px] items-end relative shrink-0" data-node-id="239:4263">
+                    <div className="overflow-clip relative shrink-0 size-[20px]" data-node-id="359:3420" data-name="shield-check">
+                      <div className="absolute inset-[8.33%_16.67%_8.32%_16.67%]" data-node-id="I359:3420;119:2721" data-name="Vector">
+                        <div className="absolute inset-[-6%_-7.5%]">
+                          <img alt="" className="block max-w-none size-full" src={imgVector6} />
+                        </div>
+                      </div>
+                    </div>
+                    <p className="[word-break:break-word] font-[family-name:var(--font-family\/font-sans,'Poppins:Bold')] leading-[var(--leading-5,20px)] not-italic relative shrink-0 text-[color:var(--secondary-foreground,#5f402f)] text-[length:var(--text-sm,14px)] whitespace-nowrap" data-node-id="239:4265">
+                      Acceso restringido
+                    </p>
+                  </div>
+                  <div className="content-stretch flex items-center relative shrink-0 w-full" data-node-id="239:4266">
+                    <div className="content-stretch flex flex-col items-start relative shrink-0 w-[114px]" data-node-id="239:4267">
+                      <p className="[word-break:break-word] font-[family-name:var(--font-family\/font-sans,'Poppins:Regular')] leading-[var(--leading-5,20px)] not-italic relative shrink-0 text-[color:var(--secondary-foreground,#5f402f)] text-[length:var(--text-sm,14px)] w-[366px]" data-node-id="239:4268">
+                        Solo personal autorizado tiene acceso a los datos personales, bajo estrictos protocolos de confidencialidad.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="content-stretch flex gap-[20px] items-center relative shrink-0 w-full" data-node-id="239:4269">
+            <div className="bg-[var(--card,white)] border border-[var(--border,#d8c099)] border-solid content-stretch flex flex-col h-[164px] items-start py-[24px] relative rounded-[var(--rounded-lg,8px)] shrink-0 w-[465px]" data-node-id="239:4270" data-name="Form / Verification">
+              <div className="content-stretch flex flex-col gap-[var(--gap\/gap-1\,5,6px)] h-[100px] items-start justify-center px-[var(--padding\/p-6,24px)] py-[12px] relative shrink-0 w-full" data-node-id="239:4271" data-name="Card Base / Header">
+                <div className="content-stretch flex flex-col gap-[13px] items-start relative shrink-0 w-[366px]" data-node-id="239:4272">
+                  <div className="content-stretch flex gap-[8px] items-end relative shrink-0" data-node-id="239:4273">
+                    <div className="overflow-clip relative shrink-0 size-[20px]" data-node-id="359:3406" data-name="server">
+                      <div className="absolute inset-[8.33%]" data-node-id="I359:3406;123:3456" data-name="Vector">
+                        <div className="absolute inset-[-6%]">
+                          <img alt="" className="block max-w-none size-full" src={imgVector7} />
+                        </div>
+                      </div>
+                    </div>
+                    <p className="[word-break:break-word] font-[family-name:var(--font-family\/font-sans,'Poppins:Bold')] leading-[var(--leading-5,20px)] not-italic relative shrink-0 text-[color:var(--secondary-foreground,#5f402f)] text-[length:var(--text-sm,14px)] whitespace-nowrap" data-node-id="239:4275">
+                      Servidores seguros
+                    </p>
+                  </div>
+                  <div className="content-stretch flex items-center relative shrink-0 w-full" data-node-id="239:4276">
+                    <div className="content-stretch flex flex-col items-start relative shrink-0 w-[114px]" data-node-id="239:4277">
+                      <p className="[word-break:break-word] font-[family-name:var(--font-family\/font-sans,'Poppins:Regular')] leading-[var(--leading-5,20px)] not-italic relative shrink-0 text-[color:var(--secondary-foreground,#5f402f)] text-[length:var(--text-sm,14px)] w-[366px]" data-node-id="239:4278">
+                        Nuestros servidores están protegidos por firewalls y sistemas de detección de intrusiones actualizados regularmente.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="bg-[var(--card,white)] border border-[var(--border,#d8c099)] border-solid content-stretch flex flex-col h-[164px] items-start py-[24px] relative rounded-[var(--rounded-lg,8px)] shrink-0 w-[465px]" data-node-id="239:4279" data-name="Form / Verification">
+              <div className="content-stretch flex flex-col gap-[var(--gap\/gap-1\,5,6px)] h-[100px] items-start justify-center px-[var(--padding\/p-6,24px)] py-[12px] relative shrink-0 w-full" data-node-id="239:4280" data-name="Card Base / Header">
+                <div className="content-stretch flex flex-col gap-[13px] items-start relative shrink-0 w-[366px]" data-node-id="239:4281">
+                  <div className="content-stretch flex gap-[8px] items-end relative shrink-0" data-node-id="239:4282">
+                    <div className="overflow-clip relative shrink-0 size-[20px]" data-node-id="359:3405" data-name="database-backup">
+                      <div className="absolute inset-[8.33%_8.33%_8.33%_12.5%]" data-node-id="I359:3405;123:3461" data-name="Vector">
+                        <div className="absolute inset-[-6%_-6.32%]">
+                          <img alt="" className="block max-w-none size-full" src={imgVector8} />
+                        </div>
+                      </div>
+                    </div>
+                    <p className="[word-break:break-word] font-[family-name:var(--font-family\/font-sans,'Poppins:Bold')] leading-[var(--leading-5,20px)] not-italic relative shrink-0 text-[color:var(--secondary-foreground,#5f402f)] text-[length:var(--text-sm,14px)] whitespace-nowrap" data-node-id="239:4284">
+                      Copias de seguridad
+                    </p>
+                  </div>
+                  <div className="content-stretch flex items-center relative shrink-0 w-full" data-node-id="239:4285">
+                    <div className="content-stretch flex flex-col items-start relative shrink-0 w-[114px]" data-node-id="239:4286">
+                      <p className="[word-break:break-word] font-[family-name:var(--font-family\/font-sans,'Poppins:Regular')] leading-[var(--leading-5,20px)] not-italic relative shrink-0 text-[color:var(--secondary-foreground,#5f402f)] text-[length:var(--text-sm,14px)] w-[366px]" data-node-id="239:4287">
+                        Realizamos copias de seguridad periódicas para garantizar la recuperación de datos en caso de incidentes.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="bg-[var(--muted,#f4ede0)] border border-[var(--border,#d8c099)] border-solid h-[137px] relative rounded-[var(--rounded-lg,8px)] shrink-0 w-full" data-node-id="239:4289" data-name="Form / Verification">
+          <div className="absolute content-stretch flex gap-[12px] items-start left-[28px] top-[29px]" data-node-id="239:4290">
+            <div className="h-[23px] relative shrink-0 w-[24px]" data-node-id="359:3443">
+              <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgFrame6086} />
+            </div>
+            <div className="content-stretch flex flex-col gap-[5px] items-start relative shrink-0 w-[856px]" data-node-id="239:4299">
+              <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="239:4297" data-name="Container">
+                <p className="[word-break:break-word] font-[family-name:var(--font-family\/font-sans,'Poppins:SemiBold')] leading-[var(--leading-6,24px)] not-italic relative shrink-0 text-[color:var(--foreground,#4c2b0a)] text-[length:var(--text-base,16px)] w-full" data-node-id="239:4298">
+                  Importante
+                </p>
+              </div>
+              <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="239:4295" data-name="Container">
+                <p className="[word-break:break-word] font-[family-name:var(--font-family\/font-sans,'Poppins:Regular')] leading-[var(--leading-6,24px)] not-italic relative shrink-0 text-[color:var(--foreground,#4c2b0a)] text-[length:var(--text-base,16px)] w-full" data-node-id="239:4296">
+                  A pesar de nuestras medidas de seguridad, ningún método de transmisión por Internet o almacenamiento electrónico es 100% seguro. No podemos garantizar la seguridad absoluta de sus datos.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="[word-break:break-word] content-stretch flex flex-col gap-[6px] items-start leading-[0] not-italic relative shrink-0 text-[color:var(--foreground,#4c2b0a)] w-full" data-node-id="239:4300" data-name="Container">
+          <div className="flex flex-col font-[family-name:var(--font-family\/font-sans,'Poppins:Bold')] h-[30px] justify-center relative shrink-0 text-[20px] tracking-[-0.75px] w-full" data-node-id="239:4301">
+            <p className="leading-[var(--leading-10,40px)]">4. Sus derechos</p>
+          </div>
+          <div className="flex flex-col font-[family-name:var(--font-family\/font-sans,'Poppins:Regular')] justify-center relative shrink-0 text-[length:var(--text-base,16px)] w-full" data-node-id="239:4302">
+            <p className="leading-[var(--leading-6,24px)]">Como usuario de Portal ALFA, tiene los siguientes derechos respecto a sus datos personales:</p>
+          </div>
+        </div>
+        <div className="content-stretch flex flex-col gap-[20px] items-start relative shrink-0 w-full" data-node-id="239:4416">
+          <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="239:4303">
+            <div className="content-stretch flex gap-[20px] items-center relative shrink-0 w-full" data-node-id="239:4304">
+              <div className="bg-[var(--card,white)] border border-[var(--border,#d8c099)] border-solid content-stretch flex flex-col h-[164px] items-start py-[24px] relative rounded-[var(--rounded-lg,8px)] shrink-0 w-[303px]" data-node-id="239:4305" data-name="Form / Verification">
+                <div className="content-stretch flex flex-col gap-[var(--gap\/gap-1\,5,6px)] h-[100px] items-start justify-center px-[var(--padding\/p-6,24px)] py-[12px] relative shrink-0 w-full" data-node-id="239:4306" data-name="Card Base / Header">
+                  <div className="content-stretch flex flex-col gap-[10px] items-center justify-center relative shrink-0 w-full" data-node-id="239:4307">
+                    <div className="relative shrink-0 size-[24px]" data-node-id="359:3429" data-name="eyes">
+                      <div className="absolute overflow-clip right-0 size-[24px] top-0" data-node-id="I359:3429;123:3465" data-name="eye">
+                        <div className="absolute inset-[20.83%_8.33%]" data-node-id="I359:3429;123:3465;975:8171" data-name="Vector">
+                          <div className="absolute inset-[-7.14%_-5%]">
+                            <img alt="" className="block max-w-none size-full" src={imgVector9} />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="content-stretch flex items-center justify-center relative shrink-0" data-node-id="239:4308">
+                      <p className="[word-break:break-word] font-[family-name:var(--font-family\/font-sans,'Poppins:Bold')] leading-[var(--leading-5,20px)] not-italic relative shrink-0 text-[color:var(--secondary-foreground,#5f402f)] text-[length:var(--text-sm,14px)] whitespace-nowrap" data-node-id="239:4310">
+                        Acceso
+                      </p>
+                    </div>
+                    <div className="content-stretch flex items-center justify-center relative shrink-0 w-[258px]" data-node-id="239:4311">
+                      <div className="content-stretch flex flex-col items-start relative shrink-0 w-[258px]" data-node-id="239:4312">
+                        <p className="[word-break:break-word] font-[family-name:var(--font-family\/font-sans,'Poppins:Regular')] leading-[var(--leading-5,20px)] not-italic relative shrink-0 text-[color:var(--secondary-foreground,#5f402f)] text-[length:var(--text-sm,14px)] text-center w-[258px]" data-node-id="239:4313">
+                          Derecho a solicitar copias de sus datos personales.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div className="bg-[var(--card,white)] border border-[var(--border,#d8c099)] border-solid content-stretch flex flex-col h-[164px] items-start py-[24px] relative rounded-[var(--rounded-lg,8px)] shrink-0 w-[303px]" data-node-id="239:4369" data-name="Form / Verification">
+                <div className="content-stretch flex flex-col gap-[var(--gap\/gap-1\,5,6px)] h-[100px] items-start justify-center px-[var(--padding\/p-6,24px)] py-[12px] relative shrink-0 w-full" data-node-id="239:4370" data-name="Card Base / Header">
+                  <div className="content-stretch flex flex-col gap-[10px] items-center justify-center relative shrink-0 w-full" data-node-id="239:4371">
+                    <div className="relative shrink-0 size-[24px]" data-node-id="359:3428" data-name="edit">
+                      <div className="absolute left-0 overflow-clip size-[24px] top-0" data-node-id="I359:3428;123:3476" data-name="edit">
+                        <div className="absolute inset-[7.83%_7.83%_8.33%_8.33%]" data-node-id="I359:3428;123:3476;901:8816" data-name="Vector">
+                          <div className="absolute inset-[-4.97%]">
+                            <img alt="" className="block max-w-none size-full" src={imgVector10} />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="content-stretch flex items-center justify-center relative shrink-0" data-node-id="239:4373">
+                      <p className="[word-break:break-word] font-[family-name:var(--font-family\/font-sans,'Poppins:Bold')] leading-[var(--leading-5,20px)] not-italic relative shrink-0 text-[color:var(--secondary-foreground,#5f402f)] text-[length:var(--text-sm,14px)] whitespace-nowrap" data-node-id="239:4374">
+                        Rectificación
+                      </p>
+                    </div>
+                    <div className="content-stretch flex items-center justify-center relative shrink-0 w-[258px]" data-node-id="239:4375">
+                      <div className="content-stretch flex flex-col items-start relative shrink-0 w-[258px]" data-node-id="239:4376">
+                        <p className="[word-break:break-word] font-[family-name:var(--font-family\/font-sans,'Poppins:Regular')] leading-[var(--leading-5,20px)] not-italic relative shrink-0 text-[color:var(--secondary-foreground,#5f402f)] text-[length:var(--text-sm,14px)] text-center w-[258px]" data-node-id="239:4377">
+                          Derecho a corregir datos inexactos o incompletos.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div className="bg-[var(--card,white)] border border-[var(--border,#d8c099)] border-solid content-stretch flex flex-col h-[164px] items-start py-[24px] relative rounded-[var(--rounded-lg,8px)] shrink-0 w-[303px]" data-node-id="239:4378" data-name="Form / Verification">
+                <div className="content-stretch flex flex-col gap-[var(--gap\/gap-1\,5,6px)] h-[100px] items-start justify-center px-[var(--padding\/p-6,24px)] py-[12px] relative shrink-0 w-full" data-node-id="239:4379" data-name="Card Base / Header">
+                  <div className="content-stretch flex flex-col gap-[10px] items-center justify-center relative shrink-0 w-full" data-node-id="239:4380">
+                    <div className="overflow-clip relative shrink-0 size-[24px]" data-node-id="359:3422" data-name="trash-2">
+                      <div className="absolute inset-[8.33%_12.5%]" data-node-id="I359:3422;123:3469" data-name="Vector">
+                        <div className="absolute inset-[-5%_-5.56%]">
+                          <img alt="" className="block max-w-none size-full" src={imgVector11} />
+                        </div>
+                      </div>
+                    </div>
+                    <div className="content-stretch flex items-center justify-center relative shrink-0" data-node-id="239:4382">
+                      <p className="[word-break:break-word] font-[family-name:var(--font-family\/font-sans,'Poppins:Bold')] leading-[var(--leading-5,20px)] not-italic relative shrink-0 text-[color:var(--secondary-foreground,#5f402f)] text-[length:var(--text-sm,14px)] whitespace-nowrap" data-node-id="239:4383">
+                        Supresión
+                      </p>
+                    </div>
+                    <div className="content-stretch flex items-center justify-center relative shrink-0 w-[258px]" data-node-id="239:4384">
+                      <div className="content-stretch flex flex-col items-start relative shrink-0 w-[258px]" data-node-id="239:4385">
+                        <p className="[word-break:break-word] font-[family-name:var(--font-family\/font-sans,'Poppins:Regular')] leading-[var(--leading-5,20px)] not-italic relative shrink-0 text-[color:var(--secondary-foreground,#5f402f)] text-[length:var(--text-sm,14px)] text-center w-[258px]" data-node-id="239:4386">
+                          Derecho a solicitar la eliminación de sus datos.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="239:4387">
+            <div className="content-stretch flex gap-[20px] items-center relative shrink-0 w-full" data-node-id="239:4388">
+              <div className="bg-[var(--card,white)] border border-[var(--border,#d8c099)] border-solid content-stretch flex flex-col h-[164px] items-start py-[24px] relative rounded-[var(--rounded-lg,8px)] shrink-0 w-[303px]" data-node-id="239:4389" data-name="Form / Verification">
+                <div className="content-stretch flex flex-col gap-[var(--gap\/gap-1\,5,6px)] h-[100px] items-start justify-center px-[var(--padding\/p-6,24px)] py-[12px] relative shrink-0 w-full" data-node-id="239:4390" data-name="Card Base / Header">
+                  <div className="content-stretch flex flex-col gap-[10px] items-center justify-center relative shrink-0 w-full" data-node-id="239:4391">
+                    <div className="grid-cols-[max-content] grid-rows-[max-content] inline-grid leading-[0] place-items-start relative shrink-0" data-node-id="359:3424">
+                      <div className="col-1 ml-0 mt-0 overflow-clip relative row-1 size-[24px]" data-node-id="359:3425" data-name="circle">
+                        <div className="absolute inset-[8.33%]" data-node-id="I359:3425;123:3472" data-name="Vector">
+                          <div className="absolute inset-[-5%]">
+                            <img alt="" className="block max-w-none size-full" src={imgVector12} />
+                          </div>
+                        </div>
+                      </div>
+                      <div className="col-1 h-[13.5px] ml-[5px] mt-[5px] relative row-1 w-[14.5px]" data-node-id="359:3426">
+                        <div className="absolute inset-[-5.42%_-4.7%]">
+                          <img alt="" className="block max-w-none size-full" src={imgVector13} />
+                        </div>
+                      </div>
+                    </div>
+                    <div className="content-stretch flex items-center justify-center relative shrink-0" data-node-id="239:4393">
+                      <p className="[word-break:break-word] font-[family-name:var(--font-family\/font-sans,'Poppins:Bold')] leading-[var(--leading-5,20px)] not-italic relative shrink-0 text-[color:var(--secondary-foreground,#5f402f)] text-[length:var(--text-sm,14px)] whitespace-nowrap" data-node-id="239:4394">
+                        Limitación
+                      </p>
+                    </div>
+                    <div className="content-stretch flex items-center justify-center relative shrink-0 w-[258px]" data-node-id="239:4395">
+                      <div className="content-stretch flex flex-col items-start relative shrink-0 w-[258px]" data-node-id="239:4396">
+                        <p className="[word-break:break-word] font-[family-name:var(--font-family\/font-sans,'Poppins:Regular')] leading-[var(--leading-5,20px)] not-italic relative shrink-0 text-[color:var(--secondary-foreground,#5f402f)] text-[length:var(--text-sm,14px)] text-center w-[258px]" data-node-id="239:4397">
+                          Derecho a solicitar la restricción del procesamiento.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div className="bg-[var(--card,white)] border border-[var(--border,#d8c099)] border-solid content-stretch flex flex-col h-[164px] items-start py-[24px] relative rounded-[var(--rounded-lg,8px)] shrink-0 w-[303px]" data-node-id="239:4398" data-name="Form / Verification">
+                <div className="content-stretch flex flex-col gap-[var(--gap\/gap-1\,5,6px)] h-[100px] items-start justify-center px-[var(--padding\/p-6,24px)] py-[12px] relative shrink-0 w-full" data-node-id="239:4399" data-name="Card Base / Header">
+                  <div className="content-stretch flex flex-col gap-[10px] items-center justify-center relative shrink-0 w-full" data-node-id="239:4400">
+                    <div className="overflow-clip relative shrink-0 size-[24px]" data-node-id="359:3427" data-name="file-input">
+                      <div className="absolute inset-[8.33%_16.67%_8.33%_8.33%]" data-node-id="I359:3427;123:3480" data-name="Vector">
+                        <div className="absolute inset-[-5%_-5.56%]">
+                          <img alt="" className="block max-w-none size-full" src={imgVector14} />
+                        </div>
+                      </div>
+                    </div>
+                    <div className="content-stretch flex items-center justify-center relative shrink-0" data-node-id="239:4402">
+                      <p className="[word-break:break-word] font-[family-name:var(--font-family\/font-sans,'Poppins:Bold')] leading-[var(--leading-5,20px)] not-italic relative shrink-0 text-[color:var(--secondary-foreground,#5f402f)] text-[length:var(--text-sm,14px)] whitespace-nowrap" data-node-id="239:4403">
+                        Portabilidad
+                      </p>
+                    </div>
+                    <div className="content-stretch flex items-center justify-center relative shrink-0 w-[258px]" data-node-id="239:4404">
+                      <div className="content-stretch flex flex-col items-start relative shrink-0 w-[258px]" data-node-id="239:4405">
+                        <p className="[word-break:break-word] font-[family-name:var(--font-family\/font-sans,'Poppins:Regular')] leading-[var(--leading-5,20px)] not-italic relative shrink-0 text-[color:var(--secondary-foreground,#5f402f)] text-[length:var(--text-sm,14px)] text-center w-[258px]" data-node-id="239:4406">
+                          Derecho a transferir datos a otro servicio.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div className="bg-[var(--card,white)] border border-[var(--border,#d8c099)] border-solid content-stretch flex flex-col h-[164px] items-start py-[24px] relative rounded-[var(--rounded-lg,8px)] shrink-0 w-[303px]" data-node-id="239:4407" data-name="Form / Verification">
+                <div className="content-stretch flex flex-col gap-[var(--gap\/gap-1\,5,6px)] h-[100px] items-start justify-center px-[var(--padding\/p-6,24px)] py-[12px] relative shrink-0 w-full" data-node-id="239:4408" data-name="Card Base / Header">
+                  <div className="content-stretch flex flex-col gap-[10px] items-center justify-center relative shrink-0 w-full" data-node-id="239:4409">
+                    <div className="overflow-clip relative shrink-0 size-[24px]" data-node-id="359:3423" data-name="circle">
+                      <div className="absolute inset-[8.33%]" data-node-id="I359:3423;123:3472" data-name="Vector">
+                        <div className="absolute inset-[-5%]">
+                          <img alt="" className="block max-w-none size-full" src={imgVector12} />
+                        </div>
+                      </div>
+                    </div>
+                    <div className="content-stretch flex items-center justify-center relative shrink-0" data-node-id="239:4411">
+                      <p className="[word-break:break-word] font-[family-name:var(--font-family\/font-sans,'Poppins:Bold')] leading-[var(--leading-5,20px)] not-italic relative shrink-0 text-[color:var(--secondary-foreground,#5f402f)] text-[length:var(--text-sm,14px)] whitespace-nowrap" data-node-id="239:4412">
+                        Oposición
+                      </p>
+                    </div>
+                    <div className="content-stretch flex items-center justify-center relative shrink-0 w-[258px]" data-node-id="239:4413">
+                      <div className="content-stretch flex flex-col items-start relative shrink-0 w-[258px]" data-node-id="239:4414">
+                        <p className="[word-break:break-word] font-[family-name:var(--font-family\/font-sans,'Poppins:Regular')] leading-[var(--leading-5,20px)] not-italic relative shrink-0 text-[color:var(--secondary-foreground,#5f402f)] text-[length:var(--text-sm,14px)] text-center w-[258px]" data-node-id="239:4415">
+                          Derecho a oponerse al procesamiento de sus datos.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="[word-break:break-word] flex flex-col font-[family-name:var(--font-family\/font-sans,'Poppins:Regular')] justify-center leading-[0] min-w-full not-italic relative shrink-0 text-[0px] text-[color:var(--foreground,#4c2b0a)] w-[min-content]" data-node-id="239:4417">
+          <p className="text-[16px] whitespace-pre-wrap">
+            <span className="leading-[var(--leading-6,24px)]">{`Para ejercer cualquiera de estos derechos, puede ponerse en contacto con nosotros a través del correo electrónico  `}</span>
+            <span className="[word-break:break-word] font-['Poppins:SemiBold'] leading-[24px] not-italic text-[#bc8953]">privacidad@portalalfa.org</span>
+            <span className="leading-[var(--leading-6,24px)]">{`  o mediante el formulario de contacto disponible en nuestra plataforma.`}</span>
+          </p>
+        </div>
+        <div className="[word-break:break-word] content-stretch flex flex-col gap-[6px] items-start leading-[0] not-italic relative shrink-0 text-[color:var(--foreground,#4c2b0a)] w-full" data-node-id="239:4418" data-name="Container">
+          <div className="flex flex-col font-[family-name:var(--font-family\/font-sans,'Poppins:Bold')] h-[30px] justify-center relative shrink-0 text-[20px] tracking-[-0.75px] w-full" data-node-id="239:4419">
+            <p className="leading-[var(--leading-10,40px)]">5. Cookies y tecnologías similares</p>
+          </div>
+          <div className="flex flex-col font-[family-name:var(--font-family\/font-sans,'Poppins:Regular')] justify-center relative shrink-0 text-[length:var(--text-base,16px)] w-full" data-node-id="239:4420">
+            <p className="leading-[var(--leading-6,24px)]">Utilizamos cookies y tecnologías similares para mejorar su experiencia en nuestra plataforma, analizar el tráfico y personalizar el contenido. Puede gestionar sus preferencias de cookies a través de la configuración de su navegador.</p>
+          </div>
+        </div>
+        <div className="bg-[var(--card,white)] border border-[var(--border,#d8c099)] border-solid content-stretch flex flex-col h-[311px] items-start py-[24px] relative rounded-[var(--rounded-lg,8px)] shrink-0 w-full" data-node-id="239:4421" data-name="Form / Verification">
+          <div className="content-stretch flex flex-col gap-[var(--gap-3,12px)] h-[263px] items-start justify-center px-[var(--padding\/p-6,24px)] py-[12px] relative shrink-0 w-full" data-node-id="239:4422" data-name="Card Base / Header">
+            <div className="content-stretch flex flex-col items-start relative shrink-0 w-[366px]" data-node-id="239:4423">
+              <div className="content-stretch flex items-end relative shrink-0" data-node-id="239:4424">
+                <p className="[word-break:break-word] font-[family-name:var(--font-family\/font-sans,'Poppins:Bold')] leading-[var(--leading-5,20px)] not-italic relative shrink-0 text-[color:var(--secondary-foreground,#5f402f)] text-[length:var(--text-sm,14px)] whitespace-nowrap" data-node-id="239:4426">
+                  Tipos de cookies que utilizamos:
+                </p>
+              </div>
+            </div>
+            <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="239:4433">
+              <div className="content-stretch flex items-center relative shrink-0 w-full" data-node-id="239:4427">
+                <div className="content-stretch flex flex-col items-start relative shrink-0 w-[901px]" data-node-id="239:4428">
+                  <p className="[word-break:break-word] font-[family-name:var(--font-family\/font-sans,'Poppins:SemiBold')] leading-[var(--leading-5,20px)] not-italic relative shrink-0 text-[color:var(--muted-foreground,#bc8953)] text-[length:var(--text-sm,14px)] w-[366px]" data-node-id="239:4429">
+                    Cookies esenciales:
+                  </p>
+                </div>
+              </div>
+              <div className="content-stretch flex items-center relative shrink-0 w-full" data-node-id="239:4430">
+                <div className="content-stretch flex flex-col items-start relative shrink-0 w-[901px]" data-node-id="239:4431">
+                  <p className="[word-break:break-word] font-[family-name:var(--font-family\/font-sans,'Poppins:Regular')] leading-[var(--leading-6,24px)] not-italic relative shrink-0 text-[color:var(--foreground,#4c2b0a)] text-[length:var(--text-base,16px)] w-full" data-node-id="239:4432">
+                    Necesarias para el funcionamiento básico de la plataforma.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="239:4441">
+              <div className="content-stretch flex items-center relative shrink-0 w-full" data-node-id="239:4442">
+                <div className="content-stretch flex flex-col items-start relative shrink-0 w-[901px]" data-node-id="239:4443">
+                  <p className="[word-break:break-word] font-[family-name:var(--font-family\/font-sans,'Poppins:SemiBold')] leading-[var(--leading-5,20px)] not-italic relative shrink-0 text-[color:var(--muted-foreground,#bc8953)] text-[length:var(--text-sm,14px)] w-[366px]" data-node-id="239:4444">
+                    Cookies analíticas:
+                  </p>
+                </div>
+              </div>
+              <div className="content-stretch flex items-center relative shrink-0 w-full" data-node-id="239:4445">
+                <div className="content-stretch flex flex-col items-start relative shrink-0 w-[901px]" data-node-id="239:4446">
+                  <p className="[word-break:break-word] font-[family-name:var(--font-family\/font-sans,'Poppins:Regular')] leading-[var(--leading-6,24px)] not-italic relative shrink-0 text-[color:var(--foreground,#4c2b0a)] text-[length:var(--text-base,16px)] w-full" data-node-id="239:4447">
+                    Nos ayudan a entender cómo interactúan los usuarios con nuestra plataforma.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="239:4448">
+              <div className="content-stretch flex items-center relative shrink-0 w-full" data-node-id="239:4449">
+                <div className="content-stretch flex flex-col items-start relative shrink-0 w-[901px]" data-node-id="239:4450">
+                  <p className="[word-break:break-word] font-[family-name:var(--font-family\/font-sans,'Poppins:SemiBold')] leading-[var(--leading-5,20px)] not-italic relative shrink-0 text-[color:var(--muted-foreground,#bc8953)] text-[length:var(--text-sm,14px)] w-[366px]" data-node-id="239:4451">
+                    Cookies funcionales:
+                  </p>
+                </div>
+              </div>
+              <div className="content-stretch flex items-center relative shrink-0 w-full" data-node-id="239:4452">
+                <div className="content-stretch flex flex-col items-start relative shrink-0 w-[901px]" data-node-id="239:4453">
+                  <p className="[word-break:break-word] font-[family-name:var(--font-family\/font-sans,'Poppins:Regular')] leading-[var(--leading-6,24px)] not-italic relative shrink-0 text-[color:var(--foreground,#4c2b0a)] text-[length:var(--text-base,16px)] w-full" data-node-id="239:4454">
+                    Permiten recordar sus preferencias y opciones.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="239:4455">
+              <div className="content-stretch flex items-center relative shrink-0 w-full" data-node-id="239:4456">
+                <div className="content-stretch flex flex-col items-start relative shrink-0 w-[901px]" data-node-id="239:4457">
+                  <p className="[word-break:break-word] font-[family-name:var(--font-family\/font-sans,'Poppins:SemiBold')] leading-[var(--leading-5,20px)] not-italic relative shrink-0 text-[color:var(--muted-foreground,#bc8953)] text-[length:var(--text-sm,14px)] w-[366px]" data-node-id="239:4458">
+                    Cookies de terceros:
+                  </p>
+                </div>
+              </div>
+              <div className="content-stretch flex items-center relative shrink-0 w-full" data-node-id="239:4459">
+                <div className="content-stretch flex flex-col items-start relative shrink-0 w-[901px]" data-node-id="239:4460">
+                  <p className="[word-break:break-word] font-[family-name:var(--font-family\/font-sans,'Poppins:Regular')] leading-[var(--leading-6,24px)] not-italic relative shrink-0 text-[color:var(--foreground,#4c2b0a)] text-[length:var(--text-base,16px)] w-full" data-node-id="239:4461">
+                    Colocadas por servicios externos que utilizamos, como Google Analytics.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="[word-break:break-word] content-stretch flex flex-col gap-[6px] items-start leading-[0] not-italic relative shrink-0 text-[color:var(--foreground,#4c2b0a)] w-full" data-node-id="239:4462" data-name="Container">
+          <div className="flex flex-col font-[family-name:var(--font-family\/font-sans,'Poppins:Bold')] h-[30px] justify-center relative shrink-0 text-[20px] tracking-[-0.75px] w-full" data-node-id="239:4463">
+            <p className="leading-[var(--leading-10,40px)]">6. Cambios en la política de privacidad</p>
+          </div>
+          <div className="flex flex-col font-[family-name:var(--font-family\/font-sans,'Poppins:Regular')] justify-center relative shrink-0 text-[length:var(--text-base,16px)] w-full whitespace-pre-wrap" data-node-id="239:4464">
+            <p className="leading-[var(--leading-6,24px)] mb-0">Podemos actualizar nuestra política de privacidad periódicamente para reflejar cambios en nuestras prácticas de información o por otros motivos operativos, legales o regulatorios. Le notificaremos cualquier cambio significativo mediante un aviso visible en nuestra plataforma o por correo electrónico.</p>
+            <p className="leading-[var(--leading-6,24px)] mb-0 text-[16px]">​</p>
+            <p className="leading-[var(--leading-6,24px)]">Es su responsabilidad revisar periódicamente nuestra política de privacidad para estar informado sobre cómo protegemos su información.</p>
+          </div>
+        </div>
+        <div className="[word-break:break-word] content-stretch flex flex-col gap-[6px] items-start leading-[0] not-italic relative shrink-0 text-[color:var(--foreground,#4c2b0a)] w-full" data-node-id="239:4465" data-name="Container">
+          <div className="flex flex-col font-[family-name:var(--font-family\/font-sans,'Poppins:Bold')] h-[30px] justify-center relative shrink-0 text-[20px] tracking-[-0.75px] w-full" data-node-id="239:4466">
+            <p className="leading-[var(--leading-10,40px)]">7. Contacto</p>
+          </div>
+          <div className="flex flex-col font-[family-name:var(--font-family\/font-sans,'Poppins:Regular')] justify-center relative shrink-0 text-[length:var(--text-base,16px)] w-full" data-node-id="239:4467">
+            <p className="leading-[var(--leading-6,24px)]">Si tiene preguntas, comentarios o inquietudes sobre nuestra política de privacidad o sobre cómo manejamos sus datos personales, no dude en ponerse en contacto con nuestro Delegado de Protección de Datos:</p>
+          </div>
+        </div>
+        <div className="bg-[var(--card,white)] border border-[var(--border,#d8c099)] border-solid content-stretch flex flex-col h-[165px] items-start py-[24px] relative rounded-[var(--rounded-lg,8px)] shrink-0 w-full" data-node-id="239:4468" data-name="Form / Verification">
+          <div className="content-stretch flex flex-col gap-[var(--gap-3,12px)] h-[114px] items-start justify-center px-[var(--padding\/p-6,24px)] py-[12px] relative shrink-0 w-full" data-node-id="239:4469" data-name="Card Base / Header">
+            <div className="content-stretch flex gap-[29px] items-center relative shrink-0" data-node-id="239:4512">
+              <div className="relative shrink-0 size-[113px]" data-node-id="239:4501">
+                <img alt="" className="absolute block inset-0 max-w-none size-full" height="113" src={imgEllipse10} width="113" />
+              </div>
+              <div className="content-stretch flex flex-col gap-[7px] items-start relative shrink-0 w-[312px]" data-node-id="239:4511">
+                <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="239:4502">
+                  <div className="content-stretch flex items-end relative shrink-0" data-node-id="239:4503">
+                    <p className="[word-break:break-word] font-[family-name:var(--font-family\/font-sans,'Poppins:Bold')] leading-[var(--leading-5,20px)] not-italic relative shrink-0 text-[color:var(--secondary-foreground,#5f402f)] text-[length:var(--text-sm,14px)] whitespace-nowrap" data-node-id="239:4504">
+                      María Sánchez
+                    </p>
+                  </div>
+                </div>
+                <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="239:4505">
+                  <p className="[word-break:break-word] font-[family-name:var(--font-family\/font-sans,'Poppins:Regular')] leading-[var(--leading-6,24px)] not-italic relative shrink-0 text-[color:var(--foreground,#4c2b0a)] text-[length:var(--text-base,16px)] w-full" data-node-id="239:4506">
+                    Delegada de Protección de Datos
+                  </p>
+                </div>
+                <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="239:4507">
+                  <p className="[word-break:break-word] font-[family-name:var(--font-family\/font-sans,'Poppins:Regular')] leading-[var(--leading-6,24px)] not-italic relative shrink-0 text-[color:var(--foreground,#4c2b0a)] text-[length:var(--text-base,16px)] w-full" data-node-id="239:4508">
+                    dpo@portalalfa.org
+                  </p>
+                </div>
+                <p className="[word-break:break-word] font-[family-name:var(--font-family\/font-sans,'Poppins:Regular')] leading-[var(--leading-6,24px)] not-italic relative shrink-0 text-[color:var(--foreground,#4c2b0a)] text-[length:var(--text-base,16px)] w-full" data-node-id="239:4510">
+                  +34 91 234 56 78
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="239:4513" data-name="Container">
+          <div className="[word-break:break-word] flex flex-col font-[family-name:var(--font-family\/font-sans,'Poppins:Bold')] h-[30px] justify-center leading-[0] not-italic relative shrink-0 text-[color:var(--foreground,#4c2b0a)] text-[length:var(--text-lg,18px)] text-center tracking-[-0.75px] w-full" data-node-id="239:4514">
+            <p className="leading-[var(--leading-10,40px)]">¿Ha detectado algún problema con nuestra política de privacidad o quiere reportar una incidencia?</p>
+          </div>
+        </div>
+        <div className="bg-[var(--primary,#4c2b0a)] content-stretch flex gap-[var(--gap-1,4px)] items-center justify-center min-w-[80px] overflow-clip px-[var(--padding\/p-3,12px)] py-[var(--padding\/p-2,8px)] relative rounded-[var(--rounded-md,6px)] shrink-0" data-node-id="239:4516" data-name="Button">
+          <div className="content-stretch flex gap-[var(--spacing\/0,0px)] items-start px-[var(--spacing\/1,4px)] py-[var(--spacing\/0,0px)] relative shrink-0" data-node-id="I239:4516;2718:8245" data-name="Wrap">
+            <p className="[word-break:break-word] font-[family-name:var(--font-family\/font-sans,'Poppins:Medium')] leading-[var(--leading-6,24px)] not-italic relative shrink-0 text-[color:var(--primary-foreground,#faf7f2)] text-[length:var(--text-sm,14px)] whitespace-nowrap" data-node-id="I239:4516;2718:8246">
+              Reportar Incidencia
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

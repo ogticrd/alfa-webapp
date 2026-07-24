@@ -1,0 +1,80 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: alfa-db
+    environment:
+      POSTGRES_USER: alfa
+      POSTGRES_PASSWORD: alfa
+      POSTGRES_DB: alfa
+    ports:
+      - "5432:5432"
+    volumes:
+      - alfa_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U alfa"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build: ./apps/api
+    container_name: alfa-api
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://alfa:alfa@db:5432/alfa
+      PORT: 3001
+      CORS_ORIGIN: http://localhost:3000,http://localhost:3002
+      PUBLIC_BASE_URL: http://localhost:3000
+      ADMIN_JWT_SECRET: ${ADMIN_JWT_SECRET:-dev-secret-cambiar-en-produccion-32b}
+      EMAIL_MODE: ${EMAIL_MODE:-console}
+      EMAIL_FROM: notificaciones@alfa.local
+      STORAGE_DIR: /data/evidence
+      STORAGE_MAX_FILE_MB: 25
+      SEED_ADMIN_EMAIL: ${SEED_ADMIN_EMAIL:-admin@alfa.local}
+      SEED_ADMIN_PASSWORD: ${SEED_ADMIN_PASSWORD:-Alfa2026!}
+    ports:
+      - "3001:3001"
+    volumes:
+      - alfa_storage:/data
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:3001/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+    restart: unless-stopped
+
+  backoffice:
+    build: ./apps/backoffice
+    container_name: alfa-backoffice
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      API_BASE_URL: http://api:3001
+      PORT: 3000
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ./apps/web
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:3001
+    container_name: alfa-web
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      API_BASE_URL: http://api:3001
+      PORT: 3000
+    ports:
+      - "3002:3000"
+    restart: unless-stopped
+
+volumes:
+  alfa_pgdata:
+  alfa_storage:
